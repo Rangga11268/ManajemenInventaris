@@ -6,22 +6,32 @@
     </x-slot>
 
     <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            <div class="p-4 sm:p-8 bg-white dark:bg-gray-800 shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-profile-information-form')
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid gap-6 mb-8">
+                <div class="p-6 bg-white dark:bg-gray-800 shadow-lg sm:rounded-lg transition-all hover:shadow-xl">
+                    <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100 mb-4">
+                        {{ __('Profile Information') }}
+                    </h2>
+                    <div class="max-w-3xl">
+                        @include('profile.partials.update-profile-information-form')
+                    </div>
                 </div>
-            </div>
-
-            <div class="p-4 sm:p-8 bg-white dark:bg-gray-800 shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-password-form')
+                <div class="p-6 bg-white dark:bg-gray-800 shadow-lg sm:rounded-lg transition-all hover:shadow-xl">
+                    <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100 mb-4">
+                        {{ __('Update Password') }}
+                    </h2>
+                    <div class="max-w-3xl">
+                        @include('profile.partials.update-password-form')
+                    </div>
                 </div>
-            </div>
-
-            <div class="p-4 sm:p-8 bg-white dark:bg-gray-800 shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.delete-user-form')
+                <div
+                    class="p-6 bg-white dark:bg-gray-800 shadow-lg sm:rounded-lg transition-all hover:shadow-xl border-2 border-red-200 dark:border-red-800">
+                    <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100 mb-4">
+                        {{ __('Delete Account') }}
+                    </h2>
+                    <div class="max-w-3xl">
+                        @include('profile.partials.delete-user-form')
+                    </div>
                 </div>
             </div>
         </div>
