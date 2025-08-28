@@ -2,16 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 
 class CategoryController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        return view('category.index');
+        $search = $request->nama_category;
+        $categories = Category::where('nama_category', 'like', '%' . $search . '%')->orderBy('id', 'asc')->paginate(5);
+        return view('category.index', compact('categories'));
     }
 
     /**
@@ -27,7 +31,13 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'nama_category' => 'required|string|max:255|unique:categories,nama_category',
+            'description' => 'required|string|max:255'
+        ]);
+
+        Category::create($request->only('nama_category', 'description'));
+        return redirect()->route('category.index')->with('success', 'Kategori berhasil ditambahkan.');
     }
 
     /**
@@ -59,6 +69,8 @@ class CategoryController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $category = Category::findOrFail($id);
+        $category->delete();
+        return redirect()->route('category.index')->with('delete', 'Kategori berhasil dihapus.');
     }
 }
