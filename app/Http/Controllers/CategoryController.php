@@ -13,18 +13,11 @@ class CategoryController extends Controller
      */
     public function index(Request $request)
     {
-        $search = $request->nama_category;
-        $categories = Category::where('nama_category', 'like', '%' . $search . '%')->orderBy('id', 'asc')->paginate(5);
+        // $search = $request->nama_category;
+        $categories = Category::orderBy('id', 'asc')->paginate(5);
         return view('category.index', compact('categories'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
 
     /**
      * Store a newly created resource in storage.
@@ -37,31 +30,23 @@ class CategoryController extends Controller
         ]);
 
         Category::create($request->only('nama_category', 'description'));
-        return redirect()->route('category.index')->with('success', 'Kategori berhasil ditambahkan.');
+        return to_route('category.index')->with('success', 'Kategori berhasil ditambahkan.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
 
     /**
      * Update the specified resource in storage.
      */
     public function update(Request $request, string $id)
     {
-        //
+        $category = Category::findOrFail($id);
+        $request->validate([
+            'nama_category' => 'required|string|max:255|unique:categories,nama_category,' . $category->id,
+            'description' => 'required|string|max:255'
+        ]);
+
+        $category->update($request->only('nama_category', 'description'));
+        return to_route('category.index', compact('category'))->with('update', 'Kategori berhasil diupdate.');
     }
 
     /**

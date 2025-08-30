@@ -1,6 +1,11 @@
 <x-app-layout>
 
-    <section class="max-w-6xl mx-auto px-4 py-8 m:ml-64 mt-14">
+    <section class="max-w-6xl mx-auto px-4 py-8 m:ml-64 mt-14"
+        x-data="{
+            showEditModal: false,
+            editCategory: {},
+            editAction: ''
+        }">
         <div class="flex justify-between items-center mb-4">
             <h2 class="text-2xl font-semibold text-gray-200">Data Kategori</h2>
             <button x-data="" x-on:click.prevent="$dispatch('open-modal', 'add-category-modal')"
@@ -16,6 +21,9 @@
         @elseif (session('delete'))
             <x-alert type="delete" :message="session('delete')" />
         @endif
+
+        {{-- <x-search-form :action="route('category.index')" name="nama_category" placeholder="Cari kategori..." class="mt-4" /> --}}
+
 
 
         <x-modal name="add-category-modal" focusable>
@@ -44,6 +52,48 @@
 
                     <x-text-input id="description" name="description" type="text" class="mt-1 block w-full"
                         placeholder="{{ __('Deskripsi Kategori') }}" autofocus />
+
+                    <x-input-error class="mt-2" :messages="$errors->get('description')" />
+                </div>
+
+                <div class="mt-6 flex justify-end">
+                    <x-secondary-button x-on:click="$dispatch('close')">
+                        {{ __('Batal') }}
+                    </x-secondary-button>
+
+                    <x-primary-button class="ms-3">
+                        {{ __('Simpan Kategori') }}
+                    </x-primary-button>
+                </div>
+            </form>
+        </x-modal>
+
+        <x-modal name="edit-category-modal" focusable>
+            <form x-bind:action="editAction" method="post" class="p-6">
+                @csrf
+                @method('PUT')
+
+                <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">
+                    {{ __('Edit Kategori Baru') }}
+                </h2>
+
+                <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
+                    {{ __('Silakan isi form di bawah untuk mengedit kategori.') }}
+                </p>
+
+                <div class="mt-6">
+                    <x-input-label for="nama_category" value="{{ __('Nama Kategori') }}" />
+
+                    <x-text-input id="edit_nama_category" name="nama_category" type="text" class="mt-1 block w-full"
+                        placeholder="{{ __('Nama Kategori') }}" x-bind:value="editCategory.nama_category" autofocus />
+
+                    <x-input-error class="mt-2" :messages="$errors->get('nama_category')" />
+                </div>
+                <div class="mt-6">
+                    <x-input-label for="description" value="{{ __('Deskripsi Kategori') }}" />
+
+                    <x-text-input id="edit_description" name="description" type="text" class="mt-1 block w-full"
+                        placeholder="{{ __('Deskripsi Kategori') }}" x-bind:value="editCategory.description" autofocus />
 
                     <x-input-error class="mt-2" :messages="$errors->get('description')" />
                 </div>
@@ -89,8 +139,14 @@
                             <td class="px-6 py-4">{{ $category->nama_category }}</td>
                             <td class="px-6 py-4">{{ $category->description }}</td>
                             <td class="px-6 py-4 text-center">
-                                <a href="#"
-                                    class="font-medium text-blue-600 dark:text-blue-500 hover:underline">Edit</a>
+                                <button
+                                    @click="
+                                        showEditModal = true;
+                                        editCategory = {{ json_encode($category) }};
+                                        editAction = '{{ route('category.update', $category->id) }}';
+                                        $dispatch('open-modal', 'edit-category-modal');
+                                    "
+                                    class="font-medium text-blue-600 dark:text-blue-500 hover:underline">Edit</button>
                                 <form action="{{ route('category.destroy', $category->id) }}" method="POST"
                                     class="inline-block" onsubmit="return confirm('Yakin ingin menghapus?');">
                                     @csrf
