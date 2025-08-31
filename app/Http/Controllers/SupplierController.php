@@ -16,17 +16,6 @@ class SupplierController extends Controller
         return view('supplier.index', compact('suppliers'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
         $request->validate([
@@ -40,35 +29,23 @@ class SupplierController extends Controller
         return to_route('supplier.index')->with('success', 'Data supplier berhasil di tambahkan');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, string $id)
     {
-        //
-    }
+        $supplier = Supplier::findOrFail($id);
+        $request->validate([
+            'nama_supplier' => 'required|string|max:255',
+            'contact_person' => 'required|string|max:255',
+            'phone_number' => 'required|string|max:255',
+            'address' => 'required|string|max:255',
+        ]);
 
-    /**
-     * Remove the specified resource from storage.
-     */
+        $supplier->update($request->all());
+        return to_route('supplier.index', compact('supplier'))->with('update', 'Data supplier berhasil diubah');
+    }
     public function destroy(string $id)
     {
-        //
+        $supplier = Supplier::findOrFail($id);
+        $supplier->delete();
+        return to_route('supplier.index')->with('delete', 'Data supplier berhasil dihapus');
     }
 }
