@@ -15,11 +15,10 @@ class StockTransactionController extends Controller
 {
     public function index(Request $request)
     {
-        $stockTransactions = StockTransaction::with('product', 'user', 'supplier')->orderBy('id', 'asc');
+        $stockTransactions = StockTransaction::with('product', 'supplier')->latest()->paginate(10);
         $products = Product::all();
-        $users = User::all();
         $suppliers = Supplier::all();
-        return view('stockTransaction.index', compact(['stockTransactions', 'products', 'users', 'suppliers']));
+        return view('stockTransaction.index', compact(['stockTransactions', 'products', 'suppliers']));
     }
 
     public function store(Request $request)

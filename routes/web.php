@@ -3,17 +3,15 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\MainController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\StockTransactionController;
 use App\Http\Controllers\SupplierController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [MainController::class, 'index'])->name('home');
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -22,12 +20,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('/category', CategoryController::class);
     Route::resource('/supplier', SupplierController::class);
     Route::resource('/product', ProductController::class);
-    // Route::resource('/stockTransaction', StockTransactionController::class);
-});
-
-Route::middleware(['auth', 'verified'])->group(function () {
-    Route::get('/stockTransaction', [StockTransactionController::class, 'index'])->name('stockTransaction.index');
-    Route::post('/stockTransaction', [StockTransactionController::class, 'store'])->name('stockTransaction.store');
+    Route::resource('/stockTransaction', StockTransactionController::class)->only(['index', 'store']);
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 });
 
 require __DIR__ . '/auth.php';

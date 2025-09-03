@@ -2,7 +2,8 @@
     <section class="max-w-6xl mx-auto px-4 py-8 m:ml-64 mt-14" x-data="{
         showEditModal: false,
         editProduct: {},
-        editAction: ''
+        editAction: '',
+        deleteAction: ''
     }">
         <div class="flex justify-between items-center mb-4">
             <h2 class="text-2xl font-semibold text-gray-200">Data product</h2>
@@ -179,6 +180,34 @@
             </form>
         </x-modal>
 
+        <x-modal name="confirm-product-deletion" focusable>
+            <form x-bind:action="deleteAction" method="post" class="p-6">
+                @csrf
+                @method('delete')
+
+                <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">
+                    {{ __('Apakah Anda yakin ingin menghapus produk ini?') }}
+                </h2>
+
+                <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
+                    {{ __('Setelah produk dihapus, semua sumber daya dan datanya akan dihapus secara permanen.') }}
+                </p>
+
+                <div class="mt-6 flex justify-end">
+                    <x-secondary-button x-on:click="$dispatch('close')">
+                        {{ __('Batal') }}
+                    </x-secondary-button>
+
+                    <x-danger-button class="ms-3">
+                        {{ __('Hapus Produk') }}
+                    </x-danger-button>
+                </div>
+            </form>
+        </x-modal>
+
+
+
+
         <div>
             <x-table-layout>
                 <x-slot name="thead">
@@ -232,13 +261,14 @@
                                         $dispatch('open-modal', 'edit-product-modal');
                                     "
                                     class="font-medium text-blue-600 dark:text-blue-500 hover:underline">Edit</button>
-                                <form action="{{ route('product.destroy', $product->id) }}" method="POST"
-                                    class="inline-block" onsubmit="return confirm('Yakin ingin menghapus?');">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit"
-                                        class="font-medium text-red-600 dark:text-red-500 hover:underline">Delete</button>
-                                </form>
+                                <button
+                                    @click="
+                                        deleteAction = '{{ route('product.destroy', $product->id) }}';
+                                        $dispatch('open-modal', 'confirm-product-deletion');
+                                    "
+                                    class="font-medium text-red-600 dark:text-red-500 hover:underline ml-2">
+                                    Delete
+                                </button>
                             </td>
                         </tr>
                     @empty
