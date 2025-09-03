@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class StockTransaction extends Model
 {
-    protected $fillable = ['category_id', 'type', 'quantity', 'transaction_date'];
+    protected $fillable = ['product_id', 'user_id', 'supplier_id', 'type', 'quantity', 'notes'];
 
     public function product(): BelongsTo
     {
