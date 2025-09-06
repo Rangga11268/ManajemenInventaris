@@ -11,6 +11,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     {{-- Flowbite cdn --}}
     <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
@@ -25,21 +26,12 @@
 </head>
 
 <body class="font-sans antialiased">
-    <div class="min-h-screen bg-gray-100 dark:bg-gray-900">
+    <div class="min-h-screen bg-gray-50">
         @include('layouts.sidebar')
 
-        <div class="sm:ml-64 overflow-y-auto">
-            {{-- <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white dark:bg-gray-800 shadow mt-14">
-                    <div class="max-w-7xl text-lg mx-auto py-6 px-4 sm:px-6 lg:px-8  text-center">
-                        {{ $header }}
-                    </div>
-                </header>
-            @endisset --}}
-
+        <div class="sm:ml-64">
             <!-- Page Content -->
-            <main class="mt-14 sm:mt-0">
+            <main class="mt-14 sm:mt-0 min-h-screen">
                 {{ $slot }}
             </main>
         </div>

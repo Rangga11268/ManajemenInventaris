@@ -8,12 +8,20 @@ use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-
-        $products = Product::with('category')->orderBy('id', 'asc')->paginate(10);
+        $search = $request->get('search');
+        $products = Product::with('category')->orderBy('id', 'asc');
+        
+        if ($search) {
+            $products->where('nama_product', 'like', '%' . $search . '%')
+                     ->orWhere('sku', 'like', '%' . $search . '%');
+        }
+        
+        $products = $products->paginate(10)->appends(['search' => $search]);
         $categories = Category::all();
-        return view('product.index', compact(['products', 'categories']));
+        
+        return view('product.index', compact(['products', 'categories', 'search']));
     }
 
     public function store(Request $request)

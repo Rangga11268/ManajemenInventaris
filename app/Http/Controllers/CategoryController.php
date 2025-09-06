@@ -13,9 +13,16 @@ class CategoryController extends Controller
      */
     public function index(Request $request)
     {
-        // $search = $request->nama_category;
-        $categories = Category::orderBy('id', 'asc')->paginate(5);
-        return view('category.index', compact('categories'));
+        $search = $request->get('search');
+        $categories = Category::orderBy('id', 'asc');
+        
+        if ($search) {
+            $categories->where('nama_category', 'like', '%' . $search . '%');
+        }
+        
+        $categories = $categories->paginate(5)->appends(['search' => $search]);
+        
+        return view('category.index', compact(['categories', 'search']));
     }
 
 

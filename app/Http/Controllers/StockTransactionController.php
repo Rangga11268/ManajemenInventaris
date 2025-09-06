@@ -15,10 +15,22 @@ class StockTransactionController extends Controller
 {
     public function index(Request $request)
     {
-        $stockTransactions = StockTransaction::with('product', 'supplier')->latest()->paginate(10);
+        $search = $request->get('search');
+        $stockTransactions = StockTransaction::with('product', 'supplier')->latest();
+        
+        if ($search) {
+            $stockTransactions->whereHas('product', function ($query) use ($search) {
+                $query->where('nama_product', 'like', '%' . $search . '%');
+            })->orWhereHas('supplier', function ($query) use ($search) {
+                $query->where('nama_supplier', 'like', '%' . $search . '%');
+            });
+        }
+        
+        $stockTransactions = $stockTransactions->paginate(10)->appends(['search' => $search]);
         $products = Product::all();
         $suppliers = Supplier::all();
-        return view('stockTransaction.index', compact(['stockTransactions', 'products', 'suppliers']));
+        
+        return view('stockTransaction.index', compact(['stockTransactions', 'products', 'suppliers', 'search']));
     }
 
     public function store(Request $request)

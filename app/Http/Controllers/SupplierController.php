@@ -12,8 +12,17 @@ class SupplierController extends Controller
      */
     public function index(Request $request)
     {
-        $suppliers = Supplier::paginate(10);
-        return view('supplier.index', compact('suppliers'));
+        $search = $request->get('search');
+        $suppliers = Supplier::orderBy('id', 'asc');
+        
+        if ($search) {
+            $suppliers->where('nama_supplier', 'like', '%' . $search . '%')
+                      ->orWhere('contact_person', 'like', '%' . $search . '%');
+        }
+        
+        $suppliers = $suppliers->paginate(10)->appends(['search' => $search]);
+        
+        return view('supplier.index', compact('suppliers', 'search'));
     }
 
     public function store(Request $request)
@@ -42,6 +51,7 @@ class SupplierController extends Controller
         $supplier->update($request->all());
         return to_route('supplier.index', compact('supplier'))->with('update', 'Data supplier berhasil diubah');
     }
+    
     public function destroy(string $id)
     {
         $supplier = Supplier::findOrFail($id);
