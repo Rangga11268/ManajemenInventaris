@@ -97,14 +97,18 @@
 <aside class="sidebar fixed top-0 left-0 z-40 h-screen hidden sm:block">
     <div class="h-full flex flex-col">
         {{-- Logo --}}
-        <div class="flex items-center gap-3 px-5 h-16 border-b border-white/10 flex-shrink-0">
-            <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center">
-                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+        <div class="flex items-center gap-3 px-6 h-[70px] border-b border-white/5 flex-shrink-0">
+            <div
+                class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
                         d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                 </svg>
             </div>
-            <span class="text-white font-bold text-sm tracking-tight">Manajemen Inventaris</span>
+            <div class="flex flex-col">
+                <span class="text-white font-bold text-base tracking-tight leading-none">Inventaris</span>
+                <span class="text-xs text-indigo-300 font-medium tracking-wide">Pro v1.0</span>
+            </div>
         </div>
 
         {{-- Navigation --}}
@@ -161,34 +165,60 @@
         </nav>
 
         {{-- User Section --}}
-        <div class="border-t border-white/10 p-4 flex-shrink-0">
-            <div class="flex items-center gap-3" x-data="{ open: false }">
-                <div
-                    class="w-8 h-8 rounded-full bg-indigo-600/20 flex items-center justify-center text-indigo-400 text-sm font-semibold">
-                    {{ substr(Auth::user()->name, 0, 1) }}
-                </div>
-                <div class="flex-1 min-w-0">
-                    <p class="text-sm font-medium text-white truncate">{{ Auth::user()->name }}</p>
-                    <p class="text-xs text-gray-400 truncate">{{ Auth::user()->email }}</p>
-                </div>
-                <div class="relative">
-                    <button @click="open = !open" class="text-gray-400 hover:text-white transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
-                        </svg>
-                    </button>
-                    <div x-show="open" @click.away="open = false" x-transition
-                        class="absolute bottom-full right-0 mb-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg py-1 z-50"
-                        style="display: none;">
-                        <a href="{{ route('profile.edit') }}"
-                            class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Profil Saya</a>
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit"
-                                class="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-50">Keluar</button>
-                        </form>
+        <div class="sidebar-profile" x-data="{ open: false }">
+            <div class="relative">
+                <button @click="open = !open" class="sidebar-profile-btn w-full group">
+                    <div
+                        class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center text-white text-sm font-bold shadow-sm group-hover:bg-indigo-400 transition-colors">
+                        {{ substr(Auth::user()->name, 0, 1) }}
                     </div>
+                    <div class="flex-1 min-w-0 text-left ml-3">
+                        <p class="text-sm font-medium text-white truncate group-hover:text-white">
+                            {{ Auth::user()->name }}</p>
+                        <p class="text-xs text-slate-400 truncate group-hover:text-slate-300">{{ Auth::user()->email }}
+                        </p>
+                    </div>
+                    <svg class="w-4 h-4 text-slate-500 group-hover:text-slate-300 transition-colors" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M8 9l4-4 4 4m0 6l-4 4-4-4" />
+                    </svg>
+                </button>
+
+                <div x-show="open" @click.away="open = false" x-transition:enter="transition ease-out duration-100"
+                    x-transition:enter-start="transform opacity-0 scale-95"
+                    x-transition:enter-end="transform opacity-100 scale-100"
+                    x-transition:leave="transition ease-in duration-75"
+                    x-transition:leave-start="transform opacity-100 scale-100"
+                    x-transition:leave-end="transform opacity-0 scale-95"
+                    class="absolute bottom-full left-0 mb-2 w-full bg-white border border-slate-200 rounded-xl shadow-xl py-2 z-50"
+                    style="display: none;">
+
+                    <div class="px-4 py-2 border-b border-slate-100 mb-1">
+                        <p class="text-sm font-bold text-slate-800">Akun Anda</p>
+                    </div>
+
+                    <a href="{{ route('profile.edit') }}"
+                        class="flex items-center gap-2 px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-indigo-600 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                        Edit Profil
+                    </a>
+
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit"
+                            class="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors text-left">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
+                                </path>
+                            </svg>
+                            Keluar
+                        </button>
+                    </form>
                 </div>
             </div>
         </div>
