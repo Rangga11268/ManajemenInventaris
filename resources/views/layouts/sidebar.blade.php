@@ -173,6 +173,15 @@
                 </svg>
                 <span>Log Aktivitas</span>
             </x-sidebar-link>
+            @role('admin')
+                <x-sidebar-link :href="route('user.index')" :active="request()->routeIs('user.*')">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <span>Pengguna</span>
+                </x-sidebar-link>
+            @endrole
         </nav>
 
         {{-- User Section --}}
@@ -184,8 +193,18 @@
                         {{ substr(Auth::user()->name, 0, 1) }}
                     </div>
                     <div class="flex-1 min-w-0 text-left ml-3">
-                        <p class="text-sm font-medium text-white truncate group-hover:text-white">
-                            {{ Auth::user()->name }}</p>
+                        <div class="flex items-center gap-2">
+                            <p class="text-sm font-medium text-white truncate group-hover:text-white">
+                                {{ Auth::user()->name }}</p>
+                            @role('admin')
+                                <span
+                                    class="text-xs font-semibold px-1.5 py-0.5 rounded bg-indigo-500 text-white shrink-0">Admin</span>
+                            @endrole
+                            @role('staff')
+                                <span
+                                    class="text-xs font-semibold px-1.5 py-0.5 rounded bg-slate-600 text-slate-200 shrink-0">Staff</span>
+                            @endrole
+                        </div>
                         <p class="text-xs text-slate-400 truncate group-hover:text-slate-300">{{ Auth::user()->email }}
                         </p>
                     </div>

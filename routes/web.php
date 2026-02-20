@@ -10,27 +10,58 @@ use App\Http\Controllers\StockTransactionController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\ExportController;
+use App\Http\Controllers\UserController;
 
 Route::get('/', [MainController::class, 'index'])->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
+    // Profile (all authenticated)
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-    Route::resource('/category', CategoryController::class)->except(['create', 'edit', 'show']);
-    Route::resource('/supplier', SupplierController::class)->except(['create', 'edit', 'show']);
-    Route::resource('/product', ProductController::class)->except(['create', 'edit']);
-    Route::resource('/stockTransaction', StockTransactionController::class)->only(['index', 'store']);
+
+    // Dashboard & views (all roles)
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/category',         [CategoryController::class, 'index'])->name('category.index');
+    Route::get('/supplier',         [SupplierController::class, 'index'])->name('supplier.index');
+    Route::get('/product',          [ProductController::class, 'index'])->name('product.index');
+    Route::get('/product/{product}', [ProductController::class, 'show'])->name('product.show');
+    Route::get('/stockTransaction', [StockTransactionController::class, 'index'])->name('stockTransaction.index');
 
-    // Activity Log
-    Route::get('/activity-log', [ActivityLogController::class, 'index'])->name('activityLog.index');
+    // Stock transaction create (admin & staff)
+    Route::post('/stockTransaction', [StockTransactionController::class, 'store'])->name('stockTransaction.store');
 
-    // Exports
-    Route::get('/export/products/excel',      [ExportController::class, 'productsExcel'])->name('export.products.excel');
-    Route::get('/export/products/pdf',        [ExportController::class, 'productsPdf'])->name('export.products.pdf');
-    Route::get('/export/transactions/excel',  [ExportController::class, 'transactionsExcel'])->name('export.transactions.excel');
-    Route::get('/export/transactions/pdf',    [ExportController::class, 'transactionsPdf'])->name('export.transactions.pdf');
+    // Admin-only routes
+    Route::middleware('role:admin')->group(function () {
+        // Category CUD
+        Route::post('/category',             [CategoryController::class, 'store'])->name('category.store');
+        Route::put('/category/{category}',   [CategoryController::class, 'update'])->name('category.update');
+        Route::delete('/category/{category}', [CategoryController::class, 'destroy'])->name('category.destroy');
+
+        // Supplier CUD
+        Route::post('/supplier',             [SupplierController::class, 'store'])->name('supplier.store');
+        Route::put('/supplier/{supplier}',   [SupplierController::class, 'update'])->name('supplier.update');
+        Route::delete('/supplier/{supplier}', [SupplierController::class, 'destroy'])->name('supplier.destroy');
+
+        // Product CUD
+        Route::post('/product',              [ProductController::class, 'store'])->name('product.store');
+        Route::put('/product/{product}',     [ProductController::class, 'update'])->name('product.update');
+        Route::delete('/product/{product}',  [ProductController::class, 'destroy'])->name('product.destroy');
+
+        // User management
+        Route::get('/users',                          [UserController::class, 'index'])->name('user.index');
+        Route::patch('/users/{user}/role',            [UserController::class, 'updateRole'])->name('user.updateRole');
+        Route::delete('/users/{user}',                [UserController::class, 'destroy'])->name('user.destroy');
+
+        // Activity Log
+        Route::get('/activity-log', [ActivityLogController::class, 'index'])->name('activityLog.index');
+
+        // Exports
+        Route::get('/export/products/excel',     [ExportController::class, 'productsExcel'])->name('export.products.excel');
+        Route::get('/export/products/pdf',       [ExportController::class, 'productsPdf'])->name('export.products.pdf');
+        Route::get('/export/transactions/excel', [ExportController::class, 'transactionsExcel'])->name('export.transactions.excel');
+        Route::get('/export/transactions/pdf',   [ExportController::class, 'transactionsPdf'])->name('export.transactions.pdf');
+    });
 });
 
 require __DIR__ . '/auth.php';

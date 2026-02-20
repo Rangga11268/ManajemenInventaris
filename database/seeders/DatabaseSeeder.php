@@ -9,6 +9,7 @@ use App\Models\Product;
 use App\Models\StockTransaction;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Spatie\Permission\Models\Role;
 
 class DatabaseSeeder extends Seeder
 {
@@ -17,6 +18,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // ── Roles ──────────────────────────────────────
+        app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
+        $adminRole = Role::firstOrCreate(['name' => 'admin', 'guard_name' => 'web']);
+        $staffRole = Role::firstOrCreate(['name' => 'staff', 'guard_name' => 'web']);
+
         // ── Users ──────────────────────────────────────
         $admin = User::create([
             'name'              => 'Administrator',
@@ -24,6 +30,7 @@ class DatabaseSeeder extends Seeder
             'email_verified_at' => now(),
             'password'          => Hash::make('password'),
         ]);
+        $admin->assignRole('admin');
 
         $staff = User::create([
             'name'              => 'Staff Gudang',
@@ -31,6 +38,7 @@ class DatabaseSeeder extends Seeder
             'email_verified_at' => now(),
             'password'          => Hash::make('password'),
         ]);
+        $staff->assignRole('staff');
 
         // ── Categories ─────────────────────────────────
         $categories = collect([
