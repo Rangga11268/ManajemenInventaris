@@ -1,265 +1,269 @@
 <x-app-layout>
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-16" x-data="{
+    <section class="max-w-7xl mx-auto px-6 py-8" x-data="{
+        showAddModal: false,
         showEditModal: false,
-        editProduct: {},
+        showDeleteModal: false,
+        deleteAction: '',
+        deleteName: '',
+        editProduct: { id: '', nama_product: '', sku: '', description: '', price: '', quantity: '', category_id: '' },
         editAction: '',
-        deleteAction: ''
+        openEdit(product) {
+            this.editProduct = { ...product };
+            this.editAction = '{{ url('product') }}/' + product.id;
+            this.showEditModal = true;
+        },
+        openDelete(product) {
+            this.deleteAction = '{{ url('product') }}/' + product.id;
+            this.deleteName = product.nama_product;
+            this.showDeleteModal = true;
+        }
     }">
-        <div class="flex justify-between items-center mb-6">
-            <h2 class="text-2xl font-bold text-gray-900">Data Produk</h2>
-            <button x-data="" x-on:click.prevent="$dispatch('open-modal', 'add-product-modal')"
-                class="btn btn-primary">
-                <i class="fa-solid fa-plus mr-2"></i> Tambah Data
+
+        {{-- Alert --}}
+        @if (session('success'))
+            <x-alert type="success" :message="session('success')" />
+        @endif
+
+        {{-- Header --}}
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Produk</h1>
+                <p class="text-sm text-gray-500 mt-1">Kelola data produk inventaris</p>
+            </div>
+            <button @click="showAddModal = true" class="btn btn-primary">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+                Tambah Produk
             </button>
         </div>
 
-        @if (session('success'))
-            <x-alert type="success" :message="session('success')" />
-        @elseif (session('update'))
-            <x-alert type="update" :message="session('update')" />
-        @elseif (session('delete'))
-            <x-alert type="delete" :message="session('delete')" />
-        @endif
+        {{-- Search --}}
+        <div class="mb-5">
+            <x-search-form action="{{ route('product.index') }}" placeholder="Cari produk..." :value="$search ?? ''" />
+        </div>
 
-        <x-modal name="add-product-modal" focusable>
-            <form method="post" action="{{ route('product.store') }}" class="modal-content">
-                @csrf
-
-                <div class="modal-header">
-                    <h2 class="modal-title">{{ __('Tambah Data Produk') }}</h2>
-                </div>
-
-                <div class="modal-body">
-                    <p class="text-gray-600 mb-6">
-                        {{ __('Silakan isi form di bawah untuk menambahkan data produk baru.') }}
-                    </p>
-
-                    <div class="form-group">
-                        <x-input-label for="nama_product" value="{{ __('Nama Produk') }}" />
-                        <x-text-input id="nama_product" name="nama_product" type="text" class="form-control mt-1"
-                            placeholder="{{ __('Nama produk') }}" autofocus />
-                        <x-input-error class="form-error mt-2" :messages="$errors->get('nama_product')" />
-                    </div>
-
-                    <div class="form-group">
-                        <x-input-label for="sku" value="{{ __('SKU') }}" />
-                        <x-text-input id="sku" name="sku" type="text" class="form-control mt-1"
-                            placeholder="{{ __('SKU produk') }}" />
-                        <x-input-error class="form-error mt-2" :messages="$errors->get('sku')" />
-                    </div>
-
-                    <div class="form-group">
-                        <x-input-label for="description" value="{{ __('Deskripsi Produk') }}" />
-                        <x-textarea-input id="description" name="description" class="form-control mt-1"
-                            placeholder="{{ __('Deskripsi produk') }}">{{ old('description') }}</x-textarea-input>
-                        <x-input-error class="form-error mt-2" :messages="$errors->get('description')" />
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="form-group">
-                            <x-input-label for="category_id" value="{{ __('Kategori') }}" />
-                            <x-select-input id="category_id" name="category_id" class="form-control form-select mt-1"
-                                :options="$categories->pluck('nama_category', 'id')" />
-                            <x-input-error class="form-error mt-2" :messages="$errors->get('category_id')" />
-                        </div>
-
-                        <div class="form-group">
-                            <x-input-label for="price" value="{{ __('Harga') }}" />
-                            <x-text-input id="price" name="price" type="number" class="form-control mt-1"
-                                placeholder="{{ __('Harga produk') }}" />
-                            <x-input-error class="form-error mt-2" :messages="$errors->get('price')" />
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <x-input-label for="quantity" value="{{ __('Jumlah') }}" />
-                        <x-text-input id="quantity" name="quantity" type="number" class="form-control mt-1"
-                            placeholder="{{ __('Jumlah produk') }}" />
-                        <x-input-error class="form-error mt-2" :messages="$errors->get('quantity')" />
-                    </div>
-                </div>
-
-                <div class="modal-footer flex justify-end space-x-3">
-                    <x-secondary-button x-on:click="$dispatch('close')" class="btn btn-outline">
-                        {{ __('Batal') }}
-                    </x-secondary-button>
-
-                    <x-primary-button class="btn btn-primary">
-                        {{ __('Simpan Produk') }}
-                    </x-primary-button>
-                </div>
-            </form>
-        </x-modal>
-
-        <x-modal name="edit-product-modal" focusable>
-            <form x-bind:action="editAction" method="post" class="modal-content">
-                @csrf
-                @method('PUT')
-
-                <div class="modal-header">
-                    <h2 class="modal-title">{{ __('Edit Data Produk') }}</h2>
-                </div>
-
-                <div class="modal-body">
-                    <p class="text-gray-600 mb-6">
-                        {{ __('Silakan isi form di bawah untuk mengedit data produk.') }}
-                    </p>
-
-                    <div class="form-group">
-                        <x-input-label for="edit_nama_product" value="{{ __('Nama Produk') }}" />
-                        <x-text-input id="edit_nama_product" name="nama_product" type="text"
-                            class="form-control mt-1" placeholder="{{ __('Nama produk') }}"
-                            x-bind:value="editProduct.nama_product" autofocus />
-                        <x-input-error class="form-error mt-2" :messages="$errors->get('nama_product')" />
-                    </div>
-
-                    <div class="form-group">
-                        <x-input-label for="edit_sku" value="{{ __('SKU') }}" />
-                        <x-text-input id="edit_sku" name="sku" type="text" class="form-control mt-1"
-                            placeholder="{{ __('SKU produk') }}" x-bind:value="editProduct.sku" />
-                        <x-input-error class="form-error mt-2" :messages="$errors->get('sku')" />
-                    </div>
-
-                    <div class="form-group">
-                        <x-input-label for="edit_description" value="{{ __('Deskripsi Produk') }}" />
-                        <x-textarea-input id="edit_description" name="description" class="form-control mt-1"
-                            placeholder="{{ __('Deskripsi produk') }}" x-bind:value="editProduct.description" />
-                        <x-input-error class="form-error mt-2" :messages="$errors->get('description')" />
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="form-group">
-                            <x-input-label for="edit_price" value="{{ __('Harga') }}" />
-                            <x-text-input id="edit_price" name="price" type="number" class="form-control mt-1"
-                                placeholder="{{ __('Harga produk') }}" x-bind:value="editProduct.price" />
-                            <x-input-error class="form-error mt-2" :messages="$errors->get('price')" />
-                        </div>
-
-                        <div class="form-group">
-                            <x-input-label for="edit_quantity" value="{{ __('Jumlah') }}" />
-                            <x-text-input id="edit_quantity" name="quantity" type="number"
-                                class="form-control mt-1" placeholder="{{ __('Jumlah produk') }}"
-                                x-bind:value="editProduct.quantity" />
-                            <x-input-error class="form-error mt-2" :messages="$errors->get('quantity')" />
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <x-input-label for="edit_category_id" value="{{ __('Kategori') }}" />
-                        <x-select-input id="edit_category_id" name="category_id"
-                            class="form-control form-select mt-1" :options="$categories->pluck('nama_category', 'id')"
-                            x-bind:value="editProduct.category_id" />
-                        <x-input-error class="form-error mt-2" :messages="$errors->get('category_id')" />
-                    </div>
-                </div>
-
-                <div class="modal-footer flex justify-end space-x-3">
-                    <x-secondary-button x-on:click="$dispatch('close')" class="btn btn-outline">
-                        {{ __('Batal') }}
-                    </x-secondary-button>
-
-                    <x-primary-button class="btn btn-primary">
-                        {{ __('Simpan Perubahan') }}
-                    </x-primary-button>
-                </div>
-            </form>
-        </x-modal>
-
-        <x-modal name="confirm-product-deletion" focusable>
-            <form x-bind:action="deleteAction" method="post" class="modal-content">
-                @csrf
-                @method('delete')
-
-                <div class="modal-header">
-                    <h2 class="modal-title">{{ __('Konfirmasi Hapus Produk') }}</h2>
-                </div>
-
-                <div class="modal-body">
-                    <p class="text-gray-600">
-                        {{ __('Apakah Anda yakin ingin menghapus produk ini? Setelah produk dihapus, semua sumber daya dan datanya akan dihapus secara permanen.') }}
-                    </p>
-                </div>
-
-                <div class="modal-footer flex justify-end space-x-3">
-                    <x-secondary-button x-on:click="$dispatch('close')" class="btn btn-outline">
-                        {{ __('Batal') }}
-                    </x-secondary-button>
-
-                    <x-danger-button class="btn btn-secondary">
-                        {{ __('Hapus Produk') }}
-                    </x-danger-button>
-                </div>
-            </form>
-        </x-modal>
-
+        {{-- Table --}}
         <div class="table-container">
-            <div class="table-header flex justify-between items-center">
-                <h3 class="table-title">Daftar Produk</h3>
-                <div class="relative">
-                    <x-search-form route="product.index" placeholder="Cari produk..." />
-                </div>
-            </div>
             <div class="table-responsive">
                 <table class="table">
                     <thead>
                         <tr>
-                            <th>No</th>
+                            <th style="width: 50px">No</th>
                             <th>Nama Produk</th>
                             <th>SKU</th>
-                            <th>Deskripsi</th>
-                            <th>Harga</th>
-                            <th>Jumlah</th>
                             <th>Kategori</th>
-                            <th class="text-center">Aksi</th>
+                            <th class="text-right">Harga</th>
+                            <th class="text-center">Stok</th>
+                            <th class="text-right" style="width: 160px">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse ($products as $index => $product)
-                            <tr wire:key="{{ $product->id }}">
-                                <td>{{ ($products->currentPage() - 1) * $products->perPage() + $loop->iteration }}</td>
-                                <td>{{ $product->nama_product }}</td>
-                                <td>{{ $product->sku }}</td>
-                                <td>{{ $product->description }}</td>
-                                <td>Rp{{ number_format($product->price, 0, ',', '.') }}</td>
-                                <td>{{ $product->quantity }}</td>
-                                <td>{{ $product->category->nama_category }}</td>
+                            <tr>
+                                <td>{{ $products->firstItem() + $index }}</td>
+                                <td class="font-medium text-gray-900">{{ $product->nama_product }}</td>
+                                <td><code class="text-xs bg-gray-100 px-1.5 py-0.5 rounded">{{ $product->sku }}</code>
+                                </td>
+                                <td>{{ $product->category->nama_category ?? '-' }}</td>
+                                <td class="text-right">Rp {{ number_format($product->price, 0, ',', '.') }}</td>
                                 <td class="text-center">
-                                    <button
-                                        @click="
-                                            showEditModal = true;
-                                            editProduct = {{ json_encode($product) }};
-                                            editAction = '{{ route('product.update', $product->id) }}';
-                                            $dispatch('open-modal', 'edit-product-modal');
-                                        "
-                                        class="btn btn-icon btn-outline mr-2">
-                                        <i class="fa-solid fa-edit"></i>
-                                    </button>
-                                    <button
-                                        @click="
-                                            deleteAction = '{{ route('product.destroy', $product->id) }}';
-                                            $dispatch('open-modal', 'confirm-product-deletion');
-                                        "
-                                        class="btn btn-icon btn-outline">
-                                        <i class="fa-solid fa-trash text-danger"></i>
-                                    </button>
+                                    @if ($product->quantity <= 10)
+                                        <span class="badge badge-danger">{{ $product->quantity }}</span>
+                                    @else
+                                        <span class="badge badge-success">{{ $product->quantity }}</span>
+                                    @endif
+                                </td>
+                                <td class="text-right">
+                                    <div class="flex justify-end gap-2">
+                                        <button @click="openEdit({{ $product->toJson() }})"
+                                            class="btn btn-outline btn-sm">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                            </svg>
+                                        </button>
+                                        <button @click="openDelete({{ $product->toJson() }})"
+                                            class="btn btn-secondary btn-sm" style="color: var(--danger);">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                            </svg>
+                                        </button>
+                                    </div>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="8" class="text-center py-8 text-gray-500">
-                                    Tidak ada data produk yang ditemukan.
+                                <td colspan="7" class="text-center py-8 text-gray-400">
+                                    Tidak ada data produk.
                                 </td>
                             </tr>
                         @endforelse
                     </tbody>
                 </table>
             </div>
-
             @if ($products->hasPages())
-                <div class="p-4 border-t border-gray-200">
+                <div class="p-4 border-t border-gray-100">
                     {{ $products->links() }}
                 </div>
             @endif
         </div>
+
+        {{-- Add Modal --}}
+        <div x-show="showAddModal" x-cloak class="modal-overlay" x-transition.opacity>
+            <div class="modal-content" @click.away="showAddModal = false" x-transition>
+                <div class="modal-header">
+                    <h3 class="modal-title">Tambah Produk</h3>
+                    <button @click="showAddModal = false" class="modal-close">&times;</button>
+                </div>
+                <form action="{{ route('product.store') }}" method="POST">
+                    @csrf
+                    <div class="modal-body">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="form-group">
+                                <label class="form-label">Nama Produk <span class="text-red-500">*</span></label>
+                                <input type="text" name="nama_product" class="form-control" placeholder="Nama produk"
+                                    required>
+                                <x-input-error :messages="$errors->get('nama_product')" />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">SKU <span class="text-red-500">*</span></label>
+                                <input type="text" name="sku" class="form-control" placeholder="Kode SKU"
+                                    required>
+                                <x-input-error :messages="$errors->get('sku')" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Kategori <span class="text-red-500">*</span></label>
+                            <select name="category_id" class="form-control form-select" required>
+                                <option value="">Pilih Kategori</option>
+                                @foreach ($categories as $category)
+                                    <option value="{{ $category->id }}">{{ $category->nama_category }}</option>
+                                @endforeach
+                            </select>
+                            <x-input-error :messages="$errors->get('category_id')" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Deskripsi</label>
+                            <textarea name="description" class="form-control" rows="3" placeholder="Deskripsi produk (opsional)"></textarea>
+                            <x-input-error :messages="$errors->get('description')" />
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="form-group">
+                                <label class="form-label">Harga <span class="text-red-500">*</span></label>
+                                <input type="number" name="price" class="form-control" placeholder="0"
+                                    min="0" required>
+                                <x-input-error :messages="$errors->get('price')" />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Stok Awal <span class="text-red-500">*</span></label>
+                                <input type="number" name="quantity" class="form-control" placeholder="0"
+                                    min="0" required>
+                                <x-input-error :messages="$errors->get('quantity')" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" @click="showAddModal = false" class="btn btn-outline">Batal</button>
+                        <button type="submit" class="btn btn-primary">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        {{-- Edit Modal --}}
+        <div x-show="showEditModal" x-cloak class="modal-overlay" x-transition.opacity>
+            <div class="modal-content" @click.away="showEditModal = false" x-transition>
+                <div class="modal-header">
+                    <h3 class="modal-title">Edit Produk</h3>
+                    <button @click="showEditModal = false" class="modal-close">&times;</button>
+                </div>
+                <form :action="editAction" method="POST">
+                    @csrf
+                    @method('PUT')
+                    <div class="modal-body">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="form-group">
+                                <label class="form-label">Nama Produk <span class="text-red-500">*</span></label>
+                                <input type="text" name="nama_product" x-model="editProduct.nama_product"
+                                    class="form-control" required>
+                                <x-input-error :messages="$errors->get('nama_product')" />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">SKU <span class="text-red-500">*</span></label>
+                                <input type="text" name="sku" x-model="editProduct.sku" class="form-control"
+                                    required>
+                                <x-input-error :messages="$errors->get('sku')" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Kategori <span class="text-red-500">*</span></label>
+                            <select name="category_id" x-model="editProduct.category_id"
+                                class="form-control form-select" required>
+                                <option value="">Pilih Kategori</option>
+                                @foreach ($categories as $category)
+                                    <option value="{{ $category->id }}">{{ $category->nama_category }}</option>
+                                @endforeach
+                            </select>
+                            <x-input-error :messages="$errors->get('category_id')" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Deskripsi</label>
+                            <textarea name="description" x-model="editProduct.description" class="form-control" rows="3"></textarea>
+                            <x-input-error :messages="$errors->get('description')" />
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="form-group">
+                                <label class="form-label">Harga <span class="text-red-500">*</span></label>
+                                <input type="number" name="price" x-model="editProduct.price"
+                                    class="form-control" min="0" required>
+                                <x-input-error :messages="$errors->get('price')" />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Stok <span class="text-red-500">*</span></label>
+                                <input type="number" name="quantity" x-model="editProduct.quantity"
+                                    class="form-control" min="0" required>
+                                <x-input-error :messages="$errors->get('quantity')" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" @click="showEditModal = false" class="btn btn-outline">Batal</button>
+                        <button type="submit" class="btn btn-primary">Perbarui</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        {{-- Delete Confirmation Modal --}}
+        <div x-show="showDeleteModal" x-cloak class="modal-overlay" x-transition.opacity>
+            <div class="modal-content" style="max-width: 420px;" @click.away="showDeleteModal = false" x-transition>
+                <div class="modal-body text-center py-6">
+                    <div class="w-14 h-14 rounded-full bg-red-50 flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-7 h-7 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Hapus Produk</h3>
+                    <p class="text-gray-500 text-sm">Apakah Anda yakin ingin menghapus produk <strong
+                            x-text="deleteName" class="text-gray-900"></strong>? Tindakan ini tidak dapat dibatalkan.
+                    </p>
+                </div>
+                <div class="modal-footer justify-center">
+                    <button type="button" @click="showDeleteModal = false" class="btn btn-outline">Batal</button>
+                    <form :action="deleteAction" method="POST">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-primary"
+                            style="background: var(--danger); border-color: var(--danger);">Hapus</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
     </section>
 </x-app-layout>

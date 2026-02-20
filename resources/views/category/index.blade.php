@@ -1,170 +1,162 @@
 <x-app-layout>
+    <section class="max-w-7xl mx-auto px-6 py-8" x-data="{
+        showAddModal: false,
+        showEditModal: false,
+        editCategory: { id: '', nama_category: '', description: '' },
+        editAction: '',
+        openEdit(category) {
+            this.editCategory = { ...category };
+            this.editAction = '{{ url('category') }}/' + category.id;
+            this.showEditModal = true;
+        }
+    }">
 
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-16"
-        x-data="{
-            showEditModal: false,
-            editCategory: {},
-            editAction: ''
-        }">
-        <div class="flex justify-between items-center mb-6">
-            <h2 class="text-2xl font-bold text-gray-900">Data Kategori</h2>
-            <button x-data="" x-on:click.prevent="$dispatch('open-modal', 'add-category-modal')"
-                class="btn btn-primary">
-                <i class="fa-solid fa-plus mr-2"></i> Tambah Data
+        {{-- Alert --}}
+        @if (session('success'))
+            <x-alert type="success" :message="session('success')" />
+        @endif
+
+        {{-- Header --}}
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Kategori</h1>
+                <p class="text-sm text-gray-500 mt-1">Kelola kategori produk inventaris</p>
+            </div>
+            <button @click="showAddModal = true" class="btn btn-primary">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+                Tambah Kategori
             </button>
         </div>
 
-        @if (session('success'))
-            <x-alert type="success" :message="session('success')" />
-        @elseif (session('update'))
-            <x-alert type="update" :message="session('update')" />
-        @elseif (session('delete'))
-            <x-alert type="delete" :message="session('delete')" />
-        @endif
+        {{-- Search --}}
+        <div class="mb-5">
+            <x-search-form action="{{ route('category.index') }}" placeholder="Cari kategori..." :value="$search ?? ''" />
+        </div>
 
+        {{-- Table --}}
         <div class="table-container">
-            <div class="table-header flex justify-between items-center">
-                <h3 class="table-title">Daftar Kategori</h3>
-                <div class="relative">
-                    <x-search-form route="category.index" placeholder="Cari kategori..." />
-                </div>
-            </div>
             <div class="table-responsive">
                 <table class="table">
                     <thead>
                         <tr>
-                            <th>No</th>
+                            <th style="width: 50px">No</th>
                             <th>Nama Kategori</th>
                             <th>Deskripsi</th>
-                            <th class="text-center">Aksi</th>
+                            <th class="text-right" style="width: 140px">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse ($categories as $index => $category)
-                            <tr wire:key="{{ $category->id }}">
-                                <td>{{ ($categories->currentPage() - 1) * $categories->perPage() + $loop->iteration }}</td>
-                                <td>{{ $category->nama_category }}</td>
-                                <td>{{ $category->description }}</td>
-                                <td class="text-center">
-                                    <button
-                                        @click="
-                                            showEditModal = true;
-                                            editCategory = {{ json_encode($category) }};
-                                            editAction = '{{ route('category.update', $category->id) }}';
-                                            $dispatch('open-modal', 'edit-category-modal');
-                                        "
-                                        class="btn btn-icon btn-outline mr-2">
-                                        <i class="fa-solid fa-edit"></i>
-                                    </button>
-                                    <form action="{{ route('category.destroy', $category->id) }}" method="POST"
-                                        class="inline-block" onsubmit="return confirm('Yakin ingin menghapus?');">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-icon btn-outline">
-                                            <i class="fa-solid fa-trash text-danger"></i>
+                            <tr>
+                                <td>{{ $categories->firstItem() + $index }}</td>
+                                <td class="font-medium text-gray-900">{{ $category->nama_category }}</td>
+                                <td>{{ $category->description ?? '-' }}</td>
+                                <td class="text-right">
+                                    <div class="flex justify-end gap-2">
+                                        <button @click="openEdit({{ $category->toJson() }})"
+                                            class="btn btn-outline btn-sm">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                            </svg>
                                         </button>
-                                    </form>
+                                        <form action="{{ route('category.destroy', $category->id) }}" method="POST"
+                                            onsubmit="return confirm('Yakin ingin menghapus kategori ini?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-secondary btn-sm"
+                                                style="color: var(--danger);">
+                                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor"
+                                                    viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        stroke-width="2"
+                                                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                                </svg>
+                                            </button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="text-center py-8 text-gray-500">
-                                    Tidak ada data kategori yang ditemukan.
+                                <td colspan="4" class="text-center py-8 text-gray-400">
+                                    Tidak ada data kategori.
                                 </td>
                             </tr>
                         @endforelse
                     </tbody>
                 </table>
             </div>
-
             @if ($categories->hasPages())
-                <div class="p-4 border-t border-gray-200">
+                <div class="p-4 border-t border-gray-100">
                     {{ $categories->links() }}
                 </div>
             @endif
         </div>
 
-        <x-modal name="add-category-modal" focusable>
-            <form method="post" action="{{ route('category.store') }}" class="modal-content">
-                @csrf
-
+        {{-- Add Modal --}}
+        <div x-show="showAddModal" x-cloak class="modal-overlay" x-transition.opacity>
+            <div class="modal-content" @click.away="showAddModal = false" x-transition>
                 <div class="modal-header">
-                    <h2 class="modal-title">{{ __('Tambah Kategori Baru') }}</h2>
+                    <h3 class="modal-title">Tambah Kategori</h3>
+                    <button @click="showAddModal = false" class="modal-close">&times;</button>
                 </div>
-
-                <div class="modal-body">
-                    <p class="text-gray-600 mb-6">
-                        {{ __('Silakan isi form di bawah untuk menambahkan kategori baru.') }}
-                    </p>
-
-                    <div class="form-group">
-                        <x-input-label for="nama_category" value="{{ __('Nama Kategori') }}" />
-                        <x-text-input id="nama_category" name="nama_category" type="text" class="form-control mt-1"
-                            placeholder="{{ __('Nama Kategori') }}" autofocus />
-                        <x-input-error class="form-error mt-2" :messages="$errors->get('nama_category')" />
+                <form action="{{ route('category.store') }}" method="POST">
+                    @csrf
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label class="form-label">Nama Kategori <span class="text-red-500">*</span></label>
+                            <input type="text" name="nama_category" class="form-control"
+                                placeholder="Masukkan nama kategori" required>
+                            <x-input-error :messages="$errors->get('nama_category')" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Deskripsi</label>
+                            <textarea name="description" class="form-control" rows="3" placeholder="Deskripsi kategori (opsional)"></textarea>
+                            <x-input-error :messages="$errors->get('description')" />
+                        </div>
                     </div>
-
-                    <div class="form-group">
-                        <x-input-label for="description" value="{{ __('Deskripsi Kategori') }}" />
-                        <x-text-input id="description" name="description" type="text" class="form-control mt-1"
-                            placeholder="{{ __('Deskripsi Kategori') }}" />
-                        <x-input-error class="form-error mt-2" :messages="$errors->get('description')" />
+                    <div class="modal-footer">
+                        <button type="button" @click="showAddModal = false" class="btn btn-outline">Batal</button>
+                        <button type="submit" class="btn btn-primary">Simpan</button>
                     </div>
-                </div>
+                </form>
+            </div>
+        </div>
 
-                <div class="modal-footer flex justify-end space-x-3">
-                    <x-secondary-button x-on:click="$dispatch('close')" class="btn btn-outline">
-                        {{ __('Batal') }}
-                    </x-secondary-button>
-
-                    <x-primary-button class="btn btn-primary">
-                        {{ __('Simpan Kategori') }}
-                    </x-primary-button>
-                </div>
-            </form>
-        </x-modal>
-
-        <x-modal name="edit-category-modal" focusable>
-            <form x-bind:action="editAction" method="post" class="modal-content">
-                @csrf
-                @method('PUT')
-
+        {{-- Edit Modal --}}
+        <div x-show="showEditModal" x-cloak class="modal-overlay" x-transition.opacity>
+            <div class="modal-content" @click.away="showEditModal = false" x-transition>
                 <div class="modal-header">
-                    <h2 class="modal-title">{{ __('Edit Kategori') }}</h2>
+                    <h3 class="modal-title">Edit Kategori</h3>
+                    <button @click="showEditModal = false" class="modal-close">&times;</button>
                 </div>
-
-                <div class="modal-body">
-                    <p class="text-gray-600 mb-6">
-                        {{ __('Silakan isi form di bawah untuk mengedit kategori.') }}
-                    </p>
-
-                    <div class="form-group">
-                        <x-input-label for="edit_nama_category" value="{{ __('Nama Kategori') }}" />
-                        <x-text-input id="edit_nama_category" name="nama_category" type="text"
-                            class="form-control mt-1" placeholder="{{ __('Nama Kategori') }}"
-                            x-bind:value="editCategory.nama_category" autofocus />
-                        <x-input-error class="form-error mt-2" :messages="$errors->get('nama_category')" />
+                <form :action="editAction" method="POST">
+                    @csrf
+                    @method('PUT')
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label class="form-label">Nama Kategori <span class="text-red-500">*</span></label>
+                            <input type="text" name="nama_category" x-model="editCategory.nama_category"
+                                class="form-control" required>
+                            <x-input-error :messages="$errors->get('nama_category')" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Deskripsi</label>
+                            <textarea name="description" x-model="editCategory.description" class="form-control" rows="3"></textarea>
+                            <x-input-error :messages="$errors->get('description')" />
+                        </div>
                     </div>
-
-                    <div class="form-group">
-                        <x-input-label for="edit_description" value="{{ __('Deskripsi Kategori') }}" />
-                        <x-text-input id="edit_description" name="description" type="text" class="form-control mt-1"
-                            placeholder="{{ __('Deskripsi Kategori') }}" x-bind:value="editCategory.description" />
-                        <x-input-error class="form-error mt-2" :messages="$errors->get('description')" />
+                    <div class="modal-footer">
+                        <button type="button" @click="showEditModal = false" class="btn btn-outline">Batal</button>
+                        <button type="submit" class="btn btn-primary">Perbarui</button>
                     </div>
-                </div>
+                </form>
+            </div>
+        </div>
 
-                <div class="modal-footer flex justify-end space-x-3">
-                    <x-secondary-button x-on:click="$dispatch('close')" class="btn btn-outline">
-                        {{ __('Batal') }}
-                    </x-secondary-button>
-
-                    <x-primary-button class="btn btn-primary">
-                        {{ __('Simpan Perubahan') }}
-                    </x-primary-button>
-                </div>
-            </form>
-        </x-modal>
     </section>
-
 </x-app-layout>

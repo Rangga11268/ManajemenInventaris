@@ -21,6 +21,6 @@ class Product extends Model
 
     public function stockTransactions(): HasMany
     {
-        return $this->hasMany(StockTransaction::class, 'foreign_key', 'local_key');
+        return $this->hasMany(StockTransaction::class);
     }
 }

@@ -1,138 +1,108 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ config('app.name', 'Inventaris') }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
+<body class="font-sans antialiased bg-white">
 
-        <!-- Styles / Scripts -->
-        @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
-            @vite(['resources/css/app.css', 'resources/js/app.js'])
-        @else
-            <style>
-                /*! tailwindcss v4.0.7 | MIT License | https://tailwindcss.com */@layer theme{:root,:host{--font-sans:'Instrument Sans',ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-serif:ui-serif,Georgia,Cambria,"Times New Roman",Times,serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-red-50:oklch(.971 .013 17.38);--color-red-100:oklch(.936 .032 17.717);--color-red-200:oklch(.885 .062 18.334);--color-red-300:oklch(.808 .114 19.571);--color-red-400:oklch(.704 .191 22.216);--color-red-500:oklch(.637 .237 25.331);--color-red-600:oklch(.577 .245 27.325);--color-red-700:oklch(.505 .213 27.518);--color-red-800:oklch(.444 .177 26.899);--color-red-900:oklch(.396 .141 25.723);--color-red-950:oklch(.258 .092 26.042);--color-orange-50:oklch(.98 .016 73.684);--color-orange-100:oklch(.954 .038 75.164);--color-orange-200:oklch(.901 .076 70.697);--color-orange-300:oklch(.837 .128 66.29);--color-orange-400:oklch(.75 .183 55.934);--color-orange-500:oklch(.705 .213 47.604);--color-orange-600:oklch(.646 .222 41.116);--color-orange-700:oklch(.553 .195 38.402);--color-orange-800:oklch(.47 .157 37.304);--color-orange-900:oklch(.408 .123 38.172);--color-orange-950:oklch(.266 .079 36.259);--color-amber-50:oklch(.987 .022 95.277);--color-amber-100:oklch(.962 .059 95.617);--color-amber-200:oklch(.924 .12 95.746);--color-amber-300:oklch(.879 .169 91.605);--color-amber-400:oklch(.828 .189 84.429);--color-amber-500:oklch(.769 .188 70.08);--color-amber-600:oklch(.666 .179 58.318);--color-amber-700:oklch(.555 .163 48.998);--color-amber-800:oklch(.473 .137 46.201);--color-amber-900:oklch(.414 .112 45.904);--color-amber-950:oklch(.279 .077 45.635);--color-yellow-50:oklch(.987 .026 102.212);--color-yellow-100:oklch(.973 .071 103.193);--color-yellow-200:oklch(.945 .129 101.54);--color-yellow-300:oklch(.905 .182 98.111);--color-yellow-400:oklch(.852 .199 91.936);--color-yellow-500:oklch(.795 .189 86.077);--color-yellow-600:oklch(.685 .176 76.833);--color-yellow-700:oklch(.577 .158 68.733);--color-yellow-800:oklch(.497 .133 63.337);--color-yellow-900:oklch(.438 .111 59.821);--color-yellow-950:oklch(.292 .072 57.633);--color-lime-50:oklch(.986 .025 127.742);--color-lime-100:oklch(.967 .059 128.867);--color-lime-200:oklch(.938 .114 130.278);--color-lime-300:oklch(.897 .176 131.344);--color-lime-400:oklch(.841 .223 132.346);--color-lime-500:oklch(.768 .233 133.824);--color-lime-600:oklch(.648 .221 135.177);--color-lime-700:oklch(.541 .195 135.516);--color-lime-800:oklch(.463 .165 135.133);--color-lime-900:oklch(.408 .134 134.337);--color-lime-950:oklch(.274 .09 134.02);--color-green-50:oklch(.982 .018 155.864);--color-green-100:oklch(.962 .044 156.743);--color-green-200:oklch(.925 .084 155.995);--color-green-300:oklch(.871 .15 156.033);--color-green-400:oklch(.795 .209 156.284);--color-green-500:oklch(.725 .232 156.744);--color-green-600:oklch(.634 .223 156.988);--color-green-700:oklch(.539 .196 156.849);--color-green-800:oklch(.464 .164 156.333);--color-green-900:oklch(.409 .131 155.958);--color-green-950:oklch(.272 .092 156.001);--color-emerald-50:oklch(.979 .021 166.112);--color-emerald-100:oklch(.952 .052 163.052);--color-emerald-200:oklch(.909 .098 164.334);--color-emerald-300:oklch(.844 .153 165.145);--color-emerald-400:oklch(.759 .193 164.095);--color-emerald-500:oklch(.685 .211 164.445);--color-emerald-600:oklch(.594 .206 165.107);--color-emerald-700:oklch(.508 .186 165.933);--color-emerald-800:oklch(.437 .161 165.353);--color-emerald-900:oklch(.385 .133 165.664);--color-emerald-950:oklch(.258 .091 165.936);--color-teal-50:oklch(.984 .014 180.72);--color-teal-100:oklch(.955 .051 180.699);--color-teal-200:oklch(.916 .096 180.166);--color-teal-300:oklch(.85 .145 179.531);--color-teal-400:oklch(.765 .178 179.15);--color-teal-500:oklch(.69 .192 179.261);--color-teal-600:oklch(.598 .186 179.295);--color-teal-700:oklch(.515 .169 179.567);--color-teal-800:oklch(.447 .15 179.549);--color-teal-900:oklch(.396 .124 179.516);--color-teal-950:oklch(.274 .085 179.458);--color-cyan-50:oklch(.982 .023 203.229);--color-cyan-100:oklch(.954 .054 204.354);--color-cyan-200:oklch(.909 .101 205.023);--color-cyan-300:oklch(.845 .154 205.89);--color-cyan-400:oklch(.761 .183 207.2);--color-cyan-500:oklch(.69 .192 210.04);--color-cyan-600:oklch(.599 .195 213.186);--color-cyan-700:oklch(.519 .183 215.241);--color-cyan-800:oklch(.454 .165 216.754);--color-cyan-900:oklch(.404 .14 218.173);--color-cyan-950:oklch(.277 .099 219.104);--color-sky-50:oklch(.977 .013 236.62);--color-sky-100:oklch(.951 .029 236.824);--color-sky-200:oklch(.906 .057 237.443);--color-sky-300:oklch(.838 .104 238.254);--color-sky-400:oklch(.753 .156 239.575);--color-sky-500:oklch(.688 .186 241.154);--color-sky-600:oklch(.598 .213 243.134);--color-sky-700:oklch(.523 .198 244.6);--color-sky-800:oklch(.465 .175 244.968);--color-sky-900:oklch(.419 .145 245.054);--color-sky-950:oklch(.293 .103 245.158);--color-blue-50:oklch(.972 .018 254.604);--color-blue-100:oklch(.942 .04 255.585);--color-blue-200:oklch(.885 .085 254.128);--color-blue-300:oklch(.798 .15 252.867);--color-blue-400:oklch(.695 .213 254.634);--color-blue-500:oklch(.616 .242 256.817);--color-blue-600:oklch(.541 .26 258.406);--color-blue-700:oklch(.479 .243 259.215);--color-blue-800:oklch(.427 .214 259.358);--color-blue-900:oklch(.388 .183 258.653);--color-blue-950:oklch(.277 .132 258.337);--color-indigo-50:oklch(.963 .021 272.314);--color-indigo-100:oklch(.931 .043 272.701);--color-indigo-200:oklch(.868 .089 274.039);--color-indigo-300:oklch(.774 .159 274.713);--color-indigo-400:oklch(.665 .233 276.204);--color-indigo-500:oklch(.593 .272 277.103);--color-indigo-600:oklch(.528 .293 277.394);--color-indigo-700:oklch(.478 .268 277.637);--color-indigo-800:oklch(.429 .232 277.39);--color-indigo-900:oklch(.391 .201 277.133);--color-indigo-950:oklch(.265 .149 276.901);--color-violet-50:oklch(.969 .016 293.756);--color-violet-100:oklch(.943 .032 294.586);--color-violet-200:oklch(.894 .063 294.948);--color-violet-300:oklch(.805 .121 295.775);--color-violet-400:oklch(.698 .201 296.756);--color-violet-500:oklch(.611 .262 297.253);--color-violet-600:oklch(.538 .298 297.705);--color-violet-700:oklch(.484 .275 297.469);--color-violet-800:oklch(.432 .244 297.215);--color-violet-900:oklch(.391 .213 297.078);--color-violet-950:oklch(.269 .158 296.934);--color-purple-50:oklch(.975 .014 308.256);--color-purple-100:oklch(.95 .028 307.13);--color-purple-200:oklch(.902 .058 306.731);--color-purple-300:oklch(.816 .111 306.396);--color-purple-400:oklch(.704 .186 305.703);--color-purple-500:oklch(.611 .254 304.935);--color-purple-600:oklch(.532 .293 304.006);--color-purple-700:oklch(.474 .271 303.165);--color-purple-800:oklch(.422 .241 302.723);--color-purple-900:oklch(.381 .209 302.378);--color-purple-950:oklch(.264 .152 302.315);--color-fuchsia-50:oklch(.977 .014 320.055);--color-fuchsia-100:oklch(.956 .029 319.883);--color-fuchsia-200:oklch(.912 .061 320.286);--color-fuchsia-300:oklch(.83 .115 321.33);--color-fuchsia-400:oklch(.717 .201 322.103);--color-fuchsia-500:oklch(.627 .27 322.853);--color-fuchsia-600:oklch(.546 .307 323.661);--color-fuchsia-700:oklch(.482 .283 324.225);--color-fuchsia-800:oklch(.425 .252 324.436);--color-fuchsia-900:oklch(.382 .221 324.531);--color-fuchsia-950:oklch(.266 .156 324.68);--color-pink-50:oklch(.974 .014 343.198);--color-pink-100:oklch(.954 .031 342.258);--color-pink-200:oklch(.902 .067 343.061);--color-pink-300:oklch(.811 .13 344.649);--color-pink-400:oklch(.704 .205 346.364);--color-pink-500:oklch(.628 .255 347.235);--color-pink-600:oklch(.555 .273 347.789);--color-pink-700:oklch(.488 .251 348.23);--color-pink-800:oklch(.431 .225 348.226);--color-pink-900:oklch(.387 .196 347.86);--color-pink-950:oklch(.27 .137 347.525);--color-rose-50:oklch(.971 .015 15.617);--color-rose-100:oklch(.944 .033 16.232);--color-rose-200:oklch(.891 .065 16.467);--color-rose-300:oklch(.809 .122 17.33);--color-rose-400:oklch(.708 .196 19.624);--color-rose-500:oklch(.633 .244 22.339);--color-rose-600:oklch(.572 .257 24.683);--color-rose-700:oklch(.503 .234 25.703);--color-rose-800:oklch(.445 .205 26.048);--color-rose-900:oklch(.398 .175 25.791);--color-rose-950:oklch(.262 .115 26.327);--radius-sm:0.125rem;--radius-md:0.25rem;--radius-lg:0.5rem;--radius-xl:0.75rem;--radius-2xl:1rem;--radius-3xl:1.5rem;--radius-full:9999px;--shadow-sm:0 1px 2px 0 #0000000d;--shadow-md:0 4px 6px -1px #0000001a,0 2px 4px -2px #0000001a;--shadow-lg:0 10px 15px -3px #0000001a,0 4px 6px -4px #0000001a;--shadow-xl:0 20px 25px -5px #0000001a,0 8px 10px -6px #0000001a;--shadow-2xl:0 25px 50px -12px #00000040;--inset-shadow-sm:inset 0 1px 1px 0 #0000000d;--inset-shadow-md:inset 0 2px 4px 0 #0000001a;--inset-shadow-lg:inset 0 2px 8px 0 #0000001a;--inset-shadow-xl:inset 0 2px 12px 0 #0000001a;--inset-shadow-2xl:inset 0 25px 50px -12px #00000040;--ring-inset:inset 0 0 0 1px;--ring-offset-sm:1px;--ring-offset-md:2px;--ring-offset-lg:4px;--blur-sm:4px;--blur-md:8px;--blur-lg:12px;--blur-xl:16px;--blur-2xl:24px;--blur-3xl:32px;--backdrop-blur-sm:4px;--backdrop-blur-md:8px;--backdrop-blur-lg:12px;--backdrop-blur-xl:16px;--backdrop-blur-2xl:24px;--backdrop-blur-3xl:32px}:root{color-scheme:light}:host{color-scheme:light}body,html{height:100%}*,::backdrop{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}:host{border-color:#e5e7eb}*{font-family:var(--font-sans);font-feature-settings:normal;font-variation-settings:normal}body{line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}img,svg,video,canvas,audio,iframe,embed,object{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[role=button],button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}*,::backdrop,::before,::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:#3b82f680;--tw-ring-offset-shadow:0 0 transparent;--tw-ring-shadow:0 0 transparent;--tw-shadow:0 0 transparent;--tw-shadow-colored:0 0 transparent;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: }.container{width:100%}@media (min-width: 640px){.container{max-width:640px}}@media (min-width: 768px){.container{max-width:768px}}@media (min-width: 1024px){.container{max-width:1024px}}@media (min-width: 1280px){.container{max-width:1280px}}@media (min-width: 1536px){.container{max-width:1536px}}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.bottom-0{bottom:0}.left-0{left:0}.right-0{right:0}.top-0{top:0}.z-0{z-index:0}.z-50{z-index:50}.col-span-2{grid-column:span 2/span 2}.col-span-6{grid-column:span 6/span 6}.m-0{margin:0}.mx-auto{margin-left:auto;margin-right:auto}.my-14{margin-top:3.5rem;margin-bottom:3.5rem}.mb-1{margin-bottom:0.25rem}.mb-14{margin-bottom:3.5rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-1{margin-left:0.25rem}.ml-3{margin-left:0.75rem}.ml-4{margin-left:1rem}.ml-6{margin-left:1.5rem}.ml-auto{margin-left:auto}.mr-1{margin-right:0.25rem}.mr-2{margin-right:0.5rem}.mr-3{margin-right:0.75rem}.mr-auto{margin-right:auto}.mt-1{margin-top:0.25rem}.mt-10{margin-top:2.5rem}.mt-12{margin-top:3rem}.mt-14{margin-top:3.5rem}.mt-16{margin-top:4rem}.mt-2{margin-top:0.5rem}.mt-20{margin-top:5rem}.mt-24{margin-top:6rem}.mt-28{margin-top:7rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-14\.5{height:3.625rem}.h-16{height:4rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-20{height:5rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-full{height:100%}.h-screen{height:100vh}.max-h-screen{max-height:100vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-20{width:5rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-7xl{max-width:80rem}.max-w-\[335px\]{max-width:335px}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-screen-xl{max-width:1280px}.max-w-sm{max-width:24rem}.max-w-xs{max-width:20rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.translate-y-0{--tw-translate-y:0px;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-4{--tw-translate-y:1rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-100{--tw-scale-x:1;--tw-scale-y:1;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-95{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-default{cursor:default}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-8{grid-template-columns:repeat(8,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-x-6{column-gap:1.5rem}.gap-y-10{row-gap:2.5rem}.gap-y-20{row-gap:5rem}.space-x-2>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.5rem * var(--tw-space-x-reverse));margin-left:calc(0.5rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.overflow-y-hidden{overflow-y:hidden}.overflow-x-hidden{overflow-x:hidden}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-b-lg{border-bottom-right-radius:0.5rem;border-bottom-left-radius:0.5rem}.rounded-t-lg{border-top-left-radius:0.5rem;border-top-right-radius:0.5rem}.border{border-width:1px}.border-0{border-width:0px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-\[\#19140035\]{border-color:#19140035}.border-\[\#3E3E3A\]{border-color:#3e3e3a}.border-\[\#EDEDEC\]{border-color:#ededec}.border-blue-600{border-color:#2563eb}.border-gray-200{border-color:#e5e7eb}.border-gray-300{border-color:#d1d5db}.border-transparent{border-color:transparent}.bg-\[\#0a0a0a\]{background-color:#0a0a0a}.bg-\[\#FDFDFC\]{background-color:#fdfdfc}.bg-blue-600{background-color:#2563eb}.bg-gray-100{background-color:#f3f4f6}.bg-gray-50{background-color:#f9fafb}.bg-gray-800{background-color:#1f2937}.bg-white{background-color:#fff}.bg-opacity-50{--tw-bg-opacity:0.5}.fill-current{fill:currentColor}.p-1{padding:0.25rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-4{padding-bottom:1rem}.pb-8{padding-bottom:2rem}.pl-2{padding-left:0.5rem}.pl-3{padding-left:0.75rem}.pr-10{padding-right:2.5rem}.pr-4{padding-right:1rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.pt-8{padding-top:2rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:var(--font-mono)}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-5{line-height:1.25rem}.leading-6{line-height:1.5rem}.leading-9{line-height:2.25rem}.leading-none{line-height:1}.leading-normal{line-height:1.5}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-\[\#1915014a\]{color:#1915014a}.text-\[\#1b1b18\]{color:#1b1b18}.text-\[\#62605b\]{color:#62605b}.text-\[\#EDEDEC\]{color:#ededec}.text-blue-600{color:#2563eb}.text-gray-200{color:#e5e7eb}.text-gray-300{color:#d1d5db}.text-gray-400{color:#9ca3af}.text-gray-500{color:#6b7280}.text-gray-600{color:#4b5563}.text-gray-700{color:#374151}.text-gray-800{color:#1f2937}.text-gray-900{color:#111827}.text-indigo-600{color:#4f46e5}.text-red-600{color:#dc2626}.text-white{color:#fff}.underline{text-decoration-line:underline}.no-underline{text-decoration-line:none}.opacity-0{opacity:0}.opacity-100{opacity:1}.opacity-75{opacity:0.75}.shadow{--tw-shadow:0 1px 3px 0 #0000001a,0 1px 2px -1px #0000001a;--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 transparent),var(--tw-ring-shadow,0 0 transparent),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px #0000001a,0 4px 6px -4px #0000001a;--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 transparent),var(--tw-ring-shadow,0 0 transparent),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 #0000000d;--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 transparent),var(--tw-ring-shadow,0 0 transparent),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px #0000001a,0 8px 10px -6px #0000001a;--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 transparent),var(--tw-ring-shadow,0 0 transparent),var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.ring-0{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(0px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 transparent)}.ring-gray-300{--tw-ring-opacity:1;--tw-ring-color:#d1d5dbcc}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms}.duration-100{transition-duration:100ms}.duration-150{transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.duration-75{transition-duration:75ms}.ease-in{transition-timing-function:cubic-bezier(0.4,0,1,1)}.ease-in-out{transition-timing-function:cubic-bezier(0.4,0,0.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,0.2,1)}.\[--scroll-mt\:56px\]{--scroll-mt:56px}.placeholder\:text-gray-400::-moz-placeholder{color:#9ca3af}.placeholder\:text-gray-400::placeholder{color:#9ca3af}.focus-within\:ring-2:focus-within{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 transparent)}.focus-within\:ring-inset:focus-within{--tw-ring-inset:inset}.focus-within\:ring-blue-500:focus-within{--tw-ring-opacity:1;--tw-ring-color:#3b82f6cc}.focus-within\:ring-offset-2:focus-within{--tw-ring-offset-width:2px}.hover\:border-\[\#1915014a\]:hover{border-color:#1915014a}.hover\:border-\[\#62605b\]:hover{border-color:#62605b}.hover\:bg-blue-700:hover{background-color:#1d4ed8}.hover\:bg-gray-100:hover{background-color:#f3f4f6}.hover\:bg-gray-50:hover{background-color:#f9fafb}.hover\:bg-gray-700:hover{background-color:#374151}.hover\:text-gray-500:hover{color:#6b7280}.hover\:text-gray-700:hover{color:#374151}.hover\:text-gray-900:hover{color:#111827}.hover\:text-white:hover{color:#fff}.hover\:underline:hover{text-decoration-line:underline}.focus\:border-blue-500:focus{border-color:#3b82f6}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 transparent)}.focus\:ring-4:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 transparent)}.focus\:ring-blue-300:focus{--tw-ring-opacity:1;--tw-ring-color:#93c5fdcc}.focus\:ring-blue-500:focus{--tw-ring-opacity:1;--tw-ring-color:#3b82f6cc}.focus\:ring-gray-200:focus{--tw-ring-opacity:1;--tw-ring-color:#e5e7ebcc}.focus\:ring-indigo-500:focus{--tw-ring-opacity:1;--tw-ring-color:#6366f1cc}.focus\:ring-offset-2:focus{--tw-ring-offset-width:2px}.focus\:ring-offset-gray-800:focus{--tw-ring-offset-color:#1f2937}.group:hover .group-hover\:text-gray-500{color:#6b7280}.dark\:border-\[\#3E3E3A\]:where(.dark, .dark *){border-color:#3e3e3a}.dark\:border-\[\#EDEDEC\]:where(.dark, .dark *){border-color:#ededec}.dark\:border-gray-600:where(.dark, .dark *){border-color:#4b5563}.dark\:border-gray-700:where(.dark, .dark *){border-color:#374151}.dark\:bg-\[\#0a0a0a\]:where(.dark, .dark *){background-color:#0a0a0a}.dark\:bg-gray-700:where(.dark, .dark *){background-color:#374151}.dark\:bg-gray-800:where(.dark, .dark *){background-color:#1f2937}.dark\:bg-gray-900:where(.dark, .dark *){background-color:#111827}.dark\:text-\[\#EDEDEC\]:where(.dark, .dark *){color:#ededec}.dark\:text-blue-500:where(.dark, .dark *){color:#3b82f6}.dark\:text-gray-100:where(.dark, .dark *){color:#f3f4f6}.dark\:text-gray-200:where(.dark, .dark *){color:#e5e7eb}.dark\:text-gray-300:where(.dark, .dark *){color:#d1d5db}.dark\:text-gray-400:where(.dark, .dark *){color:#9ca3af}.dark\:text-gray-500:where(.dark, .dark *){color:#6b7280}.dark\:text-indigo-400:where(.dark, .dark *){color:#818cf8}.dark\:text-red-400:where(.dark, .dark *){color:#f87171}.dark\:text-white:where(.dark, .dark *){color:#fff}.dark\:placeholder-gray-400:where(.dark, .dark *)::-moz-placeholder{color:#9ca3af}.dark\:placeholder-gray-400:where(.dark, .dark *)::placeholder{color:#9ca3af}.dark\:hover\:border-\[\#62605b\]:hover:where(.dark, .dark *){border-color:#62605b}.dark\:hover\:bg-gray-700:hover:where(.dark, .dark *){background-color:#374151}.dark\:hover\:bg-white:hover:where(.dark, .dark *){background-color:#fff}.dark\:hover\:text-gray-100:hover:where(.dark, .dark *){color:#f3f4f6}.dark\:hover\:text-gray-300:hover:where(.dark, .dark *){color:#d1d5db}.dark\:hover\:text-white:hover:where(.dark, .dark *){color:#fff}.dark\:focus\:border-blue-500:focus:where(.dark, .dark *){border-color:#3b82f6}.dark\:focus\:ring-blue-500:focus:where(.dark, .dark *){--tw-ring-opacity:1;--tw-ring-color:#3b82f6cc}.dark\:focus\:ring-blue-600:focus:where(.dark, .dark *){--tw-ring-opacity:1;--tw-ring-color:#2563ebcc}.dark\:focus\:ring-blue-800:focus:where(.dark, .dark *){--tw-ring-opacity:1;--tw-ring-color:#1e40afcc}.dark\:focus\:ring-gray-600:focus:where(.dark, .dark *){--tw-ring-opacity:1;--tw-ring-color:#4b5563cc}.dark\:focus\:ring-gray-700:focus:where(.dark, .dark *){--tw-ring-opacity:1;--tw-ring-color:#374151cc}.dark\:focus\:ring-gray-800:focus:where(.dark, .dark *){--tw-ring-opacity:1;--tw-ring-color:#1f2937cc}.dark\:focus\:ring-indigo-600:focus:where(.dark, .dark *){--tw-ring-opacity:1;--tw-ring-color:#4f46e5cc}.dark\:focus\:ring-offset-gray-800:focus:where(.dark, .dark *){--tw-ring-offset-color:#1f2937}.dark .dark\:hidden{display:none}.dark .dark\:bg-gray-800{background-color:#1f2937}.dark .dark\:text-gray-200{color:#e5e7eb}.dark .dark\:text-gray-400{color:#9ca3af}.peer:focus ~ .peer-focus\:left-0{left:0}.peer:focus ~ .peer-focus\:-translate-y-6{--tw-translate-y:-1.5rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.peer:focus ~ .peer-focus\:scale-75{--tw-scale-x:.75;--tw-scale-y:.75;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.peer:focus ~ .peer-focus\:text-blue-600{color:#2563eb}.peer:focus ~ .peer-focus\:dark\:text-blue-500:where(.dark, .dark *){color:#3b82f6}.rtl\:rotate-180:where([dir="rtl"], [dir="rtl"] *){--tw-rotate:180deg;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rtl\:text-right:where([dir="rtl"], [dir="rtl"] *){text-align:right}@media (min-width: 640px){.sm\:ml-6{margin-left:1.5rem}.sm\:ml-64{margin-left:16rem}.sm\:mt-0{margin-top:0px}.sm\:block{display:block}.sm\:hidden{display:none}.sm\:w-full{width:100%}.sm\:max-w-md{max-width:28rem}.sm\:max-w-sm{max-width:24rem}.sm\:max-w-xl{max-width:36rem}.sm\:translate-x-0{--tw-translate-x:0px;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.sm\:translate-y-0{--tw-translate-y:0px;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.sm\:scale-100{--tw-scale-x:1;--tw-scale-y:1;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.sm\:scale-95{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:gap-12{gap:3rem}.sm\:gap-6{gap:1.5rem}.sm\:rounded-lg{border-radius:0.5rem}.sm\:px-0{padding-left:0px;padding-right:0px}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-32{padding-top:8rem;padding-bottom:8rem}.sm\:pl-64{padding-left:16rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:shadow{--tw-shadow:0 1px 3px 0 #0000001a,0 1px 2px -1px #0000001a;--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 transparent),var(--tw-ring-shadow,0 0 transparent),var(--tw-shadow)}}@media (min-width: 768px){.md\:ml-64{margin-left:16rem}.md\:mt-0{margin-top:0px}.md\:block{display:block}.md\:grid{display:grid}.md\:hidden{display:none}.md\:w-1\/2{width:50%}.md\:max-w-2xl{max-width:42rem}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:justify-between{justify-content:space-between}.md\:gap-8{gap:2rem}.md\:space-y-0>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0px * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0px * var(--tw-space-y-reverse))}.md\:px-6{padding-left:1.5rem;padding-right:1.5rem}.md\:text-5xl{font-size:3rem;line-height:1}}@media (min-width: 1024px){.lg\:col-span-1{grid-column:span 1/span 1}.lg\:col-span-2{grid-column:span 2/span 2}.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:mb-0{margin-bottom:0px}.lg\:mb-16{margin-bottom:4rem}.lg\:mb-8{margin-bottom:2rem}.lg\:ml-0{margin-left:0px}.lg\:mr-0{margin-right:0px}.lg\:mt-0{margin-top:0px}.lg\:block{display:block}.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:w-1\/3{width:33.333333%}.lg\:w-2\/3{width:66.666667%}.lg\:w-\[64rem\]{width:64rem}.lg\:max-w-4xl{max-width:56rem}.lg\:max-w-7xl{max-width:80rem}.lg\:max-w-none{max-width:none}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:justify-between{justify-content:space-between}.lg\:gap-8{gap:2rem}.lg\:gap-x-12{column-gap:3rem}.lg\:gap-x-16{column-gap:4rem}.lg\:gap-x-24{column-gap:6rem}.lg\:gap-x-8{column-gap:2rem}.lg\:gap-y-16{row-gap:4rem}.lg\:space-y-0>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0px * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0px * var(--tw-space-y-reverse))}.lg\:rounded-md{border-radius:0.375rem}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:py-16{padding-top:4rem;padding-bottom:4rem}.lg\:py-24{padding-top:6rem;padding-bottom:6rem}.lg\:py-32{padding-top:8rem;padding-bottom:8rem}.lg\:pt-24{padding-top:6rem}.lg\:text-left{text-align:left}.lg\:text-center{text-align:center}.lg\:text-6xl{font-size:3.75rem;line-height:1}.lg\:text-base{font-size:1rem;line-height:1.5rem}.lg\:text-lg{font-size:1.125rem;line-height:1.75rem}.lg\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 1280px){.xl\:col-span-4{grid-column:span 4/span 4}.xl\:col-span-8{grid-column:span 8/span 8}.xl\:gap-x-24{column-gap:6rem}.xl\:gap-x-8{column-gap:2rem}}@media (min-width: 1536px){.\32xl\:col-span-10{grid-column:span 10/span 10}.\32xl\:col-span-2{grid-column:span 2/span 2}}
-            </style>
-        @endif
-    </head>
-    <body class="bg-[#FDFDFC] dark:bg-[#0a0a0a] text-[#1b1b18] flex p-6 lg:p-8 items-center lg:justify-center min-h-screen flex-col">
-        <header class="w-full lg:max-w-4xl max-w-[335px] text-sm mb-6 not-has-[nav]:hidden">
-            @if (Route::has('login'))
-                <nav class="flex items-center justify-end gap-4">
-                    @auth
-                        <a
-                            href="{{ url('/dashboard') }}"
-                            class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] border-[#19140035] hover:border-[#1915014a] border text-[#1b1b18] dark:border-[#3E3E3A] dark:hover:border-[#62605b] rounded-sm text-sm leading-normal"
-                        >
-                            Dashboard
-                        </a>
-                    @else
-                        <a
-                            href="{{ route('login') }}"
-                            class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] text-[#1b1b18] border border-transparent hover:border-[#19140035] dark:hover:border-[#3E3E3A] rounded-sm text-sm leading-normal"
-                        >
-                            Log in
-                        </a>
-
-                        @if (Route::has('register'))
-                            <a
-                                href="{{ route('register') }}"
-                                class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] border-[#19140035] hover:border-[#1915014a] border text-[#1b1b18] dark:border-[#3E3E3A] dark:hover:border-[#62605b] rounded-sm text-sm leading-normal">
-                                Register
-                            </a>
-                        @endif
-                    @endauth
-                </nav>
-            @endif
-        </header>
-      
-        <main class="w-full lg:max-w-4xl max-w-[335px] flex flex-col items-center text-center">
-            <div class="mb-8 lg:mb-16">
-                <div class="mb-6 flex justify-center">
-                    <div class="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16" />
+    {{-- Navigation --}}
+    <nav class="landing-nav">
+        <div class="landing-nav-inner">
+            <a href="/" class="landing-logo">
+                <div class="landing-logo-box">
+                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                    </svg>
                 </div>
-                <h1 class="text-4xl lg:text-6xl font-bold tracking-tight text-[#1b1b18] dark:text-[#EDEDEC] mb-4">
-                    Manajemen Inventaris
-                </h1>
-                <p class="text-lg lg:text-xl text-[#1b1b18]/80 dark:text-[#EDEDEC]/80 max-w-2xl mx-auto">
-                    Sistem manajemen inventaris yang efisien untuk membantu Anda mengelola stok barang dengan mudah dan akurat.
-                </p>
+                <span>Inventaris</span>
+            </a>
+
+            <div class="flex items-center gap-3">
+                @auth
+                    <a href="{{ url('/dashboard') }}" class="btn btn-primary btn-sm">Dashboard</a>
+                @else
+                    <a href="{{ route('login') }}" class="btn btn-outline btn-sm">Masuk</a>
+                    @if (Route::has('register'))
+                        <a href="{{ route('register') }}" class="btn btn-primary btn-sm">Daftar</a>
+                    @endif
+                @endauth
             </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl mb-12">
-                <div class="bg-white dark:bg-[#1a1a1a] rounded-lg p-6 shadow-sm border border-[#19140010] dark:border-[#3E3E3A]">
-                    <div class="bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 w-12 h-12 rounded-lg flex items-center justify-center mb-4 mx-auto">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
-                        </svg>
-                    </div>
-                    <h3 class="font-semibold text-lg mb-2 dark:text-[#EDEDEC]">Manajemen Produk</h3>
-                    <p class="text-sm text-[#1b1b18]/70 dark:text-[#EDEDEC]/70">
-                        Kelola semua produk Anda dengan mudah, termasuk detail, harga, dan kuantitas.
-                    </p>
-                </div>
-                
-                <div class="bg-white dark:bg-[#1a1a1a] rounded-lg p-6 shadow-sm border border-[#19140010] dark:border-[#3E3E3A]">
-                    <div class="bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 w-12 h-12 rounded-lg flex items-center justify-center mb-4 mx-auto">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"></path>
-                        </svg>
-                    </div>
-                    <h3 class="font-semibold text-lg mb-2 dark:text-[#EDEDEC]">Pelacakan Stok</h3>
-                    <p class="text-sm text-[#1b1b18]/70 dark:text-[#EDEDEC]/70">
-                        Lacak pergerakan stok masuk dan keluar secara real-time untuk menghindari kehabisan stok.
-                    </p>
-                </div>
-                
-                <div class="bg-white dark:bg-[#1a1a1a] rounded-lg p-6 shadow-sm border border-[#19140010] dark:border-[#3E3E3A]">
-                    <div class="bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 w-12 h-12 rounded-lg flex items-center justify-center mb-4 mx-auto">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="font-semibold text-lg mb-2 dark:text-[#EDEDEC]">Laporan Analitik</h3>
-                    <p class="text-sm text-[#1b1b18]/70 dark:text-[#EDEDEC]/70">
-                        Dapatkan wawasan berharga dari laporan analitik untuk membantu pengambilan keputusan bisnis.
-                    </p>
-                </div>
+        </div>
+    </nav>
+
+    {{-- Hero --}}
+    <section class="landing-hero">
+        <h1>
+            Kelola Inventaris<br>
+            <span class="gradient-text">Lebih Cerdas & Efisien</span>
+        </h1>
+        <p>
+            Sistem manajemen inventaris modern untuk membantu Anda melacak stok barang, mengelola supplier, dan
+            menganalisis pergerakan barang secara real-time.
+        </p>
+        <div class="flex items-center justify-center gap-3 flex-wrap">
+            @auth
+                <a href="{{ url('/dashboard') }}" class="btn btn-primary">Buka Dashboard</a>
+            @else
+                <a href="{{ route('register') }}" class="btn btn-primary">Mulai Sekarang</a>
+                <a href="{{ route('login') }}" class="btn btn-outline">Masuk ke Akun</a>
+            @endauth
+        </div>
+    </section>
+
+    {{-- Features --}}
+    <section class="landing-features">
+        <div class="feature-card">
+            <div class="feature-icon" style="background: #eef2ff; color: #4f46e5;">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                </svg>
             </div>
-            
-            @if (Route::has('login'))
-                <div class="flex flex-col sm:flex-row gap-3">
-                    @auth
-                        <a
-                            href="{{ url('/dashboard') }}"
-                            class="px-6 py-3 bg-[#1b1b18] dark:bg-[#EDEDEC] text-white dark:text-[#1b1b18] rounded-md text-base font-medium hover:bg-[#1b1b18]/90 dark:hover:bg-[#EDEDEC]/90 transition-colors"
-                        >
-                            Buka Dashboard
-                        </a>
-                    @else
-                        <a
-                            href="{{ route('login') }}"
-                            class="px-6 py-3 bg-[#1b1b18] dark:bg-[#EDEDEC] text-white dark:text-[#1b1b18] rounded-md text-base font-medium hover:bg-[#1b1b18]/90 dark:hover:bg-[#EDEDEC]/90 transition-colors"
-                        >
-                            Masuk ke Akun
-                        </a>
+            <h3>Manajemen Produk</h3>
+            <p>Kelola semua produk dengan mudah termasuk kategori, SKU, harga, dan jumlah stok dalam satu dashboard
+                terpusat.</p>
+        </div>
 
-                        @if (Route::has('register'))
-                            <a
-                                href="{{ route('register') }}"
-                                class="px-6 py-3 bg-white dark:bg-[#1a1a1a] border border-[#19140035] dark:border-[#3E3E3A] text-[#1b1b18] dark:text-[#EDEDEC] rounded-md text-base font-medium hover:bg-[#19140005] dark:hover:bg-[#3E3E3A]/10 transition-colors"
-                            >
-                                Daftar Akun
-                            </a>
-                        @endif
-                    @endauth
-                </div>
-            @endif
-        </main>
+        <div class="feature-card">
+            <div class="feature-icon" style="background: #d1fae5; color: #059669;">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                </svg>
+            </div>
+            <h3>Pelacakan Stok Real-time</h3>
+            <p>Catat setiap pergerakan stok masuk dan keluar secara otomatis dengan validasi stok untuk mencegah
+                kehabisan barang.</p>
+        </div>
 
-        @if (Route::has('login'))
-            <div class="h-14.5 hidden lg:block"></div>
-        @endif
-    </body>
+        <div class="feature-card">
+            <div class="feature-icon" style="background: #f3e8ff; color: #7c3aed;">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+            </div>
+            <h3>Dashboard Analitik</h3>
+            <p>Dapatkan insight dari dashboard yang menampilkan statistik produk, stok rendah, dan aktivitas transaksi
+                terbaru.</p>
+        </div>
+    </section>
+
+    {{-- Footer --}}
+    <footer class="landing-footer">
+        <p>&copy; {{ date('Y') }} Manajemen Inventaris. Dibuat dengan Laravel.</p>
+    </footer>
+
+</body>
+
 </html>

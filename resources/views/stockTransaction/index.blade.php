@@ -1,67 +1,70 @@
 <x-app-layout>
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-16" x-data="{
-        showEditModal: false,
-        editStockTransaction: {},
-        editAction: ''
+    <section class="max-w-7xl mx-auto px-6 py-8" x-data="{
+        showAddModal: false
     }">
-        <div class="flex justify-between items-center mb-6">
-            <h2 class="text-2xl font-bold text-gray-900">Data Barang Masuk dan Keluar</h2>
-            <button x-data="" x-on:click.prevent="$dispatch('open-modal', 'add-stock-modal')"
-                class="btn btn-primary">
-                <i class="fa-solid fa-plus mr-2"></i> Tambah Data
+
+        {{-- Alert --}}
+        @if (session('success'))
+            <x-alert type="success" :message="session('success')" />
+        @endif
+
+        {{-- Header --}}
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Transaksi Stok</h1>
+                <p class="text-sm text-gray-500 mt-1">Catat barang masuk & keluar</p>
+            </div>
+            <button @click="showAddModal = true" class="btn btn-primary">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+                Tambah Transaksi
             </button>
         </div>
 
-        @if (session('success'))
-            <x-alert type="success" :message="session('success')" />
-        @elseif (session('update'))
-            <x-alert type="update" :message="session('update')" />
-        @elseif (session('delete'))
-            <x-alert type="delete" :message="session('delete')" />
-        @elseif ($errors->has('quantity'))
-            <x-alert type="error" :message="$errors->first('quantity')" />
-        @endif
+        {{-- Search --}}
+        <div class="mb-5">
+            <x-search-form action="{{ route('stock-transactions.index') }}" placeholder="Cari transaksi..."
+                :value="$search ?? ''" />
+        </div>
 
+        {{-- Table --}}
         <div class="table-container">
-            <div class="table-header flex justify-between items-center">
-                <h3 class="table-title">Daftar Transaksi</h3>
-                <div class="relative">
-                    <x-search-form route="stockTransaction.index" placeholder="Cari transaksi..." />
-                </div>
-            </div>
             <div class="table-responsive">
                 <table class="table">
                     <thead>
                         <tr>
-                            <th>No</th>
+                            <th style="width: 50px">No</th>
                             <th>Produk</th>
                             <th>Supplier</th>
-                            <th>Tipe</th>
-                            <th>Jumlah</th>
-                            <th>Tanggal</th>
+                            <th class="text-center">Tipe</th>
+                            <th class="text-center">Jumlah</th>
                             <th>Catatan</th>
+                            <th>Tanggal</th>
                         </tr>
                     </thead>
                     <tbody>
-                        @forelse ($stockTransactions as $transaction)
+                        @forelse ($stockTransactions as $index => $transaction)
                             <tr>
-                                <td>{{ $loop->iteration + $stockTransactions->firstItem() - 1 }}</td>
-                                <td>{{ $transaction->product->nama_product ?? 'N/A' }}</td>
-                                <td>{{ $transaction->supplier->nama_supplier ?? 'N/A' }}</td>
-                                <td>
+                                <td>{{ $stockTransactions->firstItem() + $index }}</td>
+                                <td class="font-medium text-gray-900">{{ $transaction->product->nama_product ?? 'N/A' }}
+                                </td>
+                                <td>{{ $transaction->supplier->nama_supplier ?? '-' }}</td>
+                                <td class="text-center">
                                     @if ($transaction->type == 'in')
                                         <span class="badge badge-success">Barang Masuk</span>
                                     @else
                                         <span class="badge badge-danger">Barang Keluar</span>
                                     @endif
                                 </td>
-                                <td>{{ $transaction->quantity }}</td>
-                                <td>{{ $transaction->created_at->format('d M Y, H:i') }}</td>
-                                <td>{{ $transaction->notes ?? '-' }}</td>
+                                <td class="text-center font-medium">{{ $transaction->quantity }}</td>
+                                <td>{{ Str::limit($transaction->notes, 30) ?? '-' }}</td>
+                                <td class="text-sm text-gray-500">{{ $transaction->created_at->format('d/m/Y H:i') }}
+                                </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" class="text-center py-8 text-gray-500">
+                                <td colspan="7" class="text-center py-8 text-gray-400">
                                     Tidak ada data transaksi.
                                 </td>
                             </tr>
@@ -69,72 +72,74 @@
                     </tbody>
                 </table>
             </div>
+            @if ($stockTransactions->hasPages())
+                <div class="p-4 border-t border-gray-100">
+                    {{ $stockTransactions->links() }}
+                </div>
+            @endif
+        </div>
 
-            <div class="p-4 border-t border-gray-200">
-                {{ $stockTransactions->links() }}
+        {{-- Add Modal --}}
+        <div x-show="showAddModal" x-cloak class="modal-overlay" x-transition.opacity>
+            <div class="modal-content" @click.away="showAddModal = false" x-transition>
+                <div class="modal-header">
+                    <h3 class="modal-title">Tambah Transaksi Stok</h3>
+                    <button @click="showAddModal = false" class="modal-close">&times;</button>
+                </div>
+                <form action="{{ route('stock-transactions.store') }}" method="POST">
+                    @csrf
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label class="form-label">Produk <span class="text-red-500">*</span></label>
+                            <select name="product_id" class="form-control form-select" required>
+                                <option value="">Pilih Produk</option>
+                                @foreach ($products as $product)
+                                    <option value="{{ $product->id }}">{{ $product->nama_product }} (Stok:
+                                        {{ $product->quantity }})</option>
+                                @endforeach
+                            </select>
+                            <x-input-error :messages="$errors->get('product_id')" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Supplier</label>
+                            <select name="supplier_id" class="form-control form-select">
+                                <option value="">Pilih Supplier (opsional)</option>
+                                @foreach ($suppliers as $supplier)
+                                    <option value="{{ $supplier->id }}">{{ $supplier->nama_supplier }}</option>
+                                @endforeach
+                            </select>
+                            <x-input-error :messages="$errors->get('supplier_id')" />
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="form-group">
+                                <label class="form-label">Tipe Transaksi <span class="text-red-500">*</span></label>
+                                <select name="type" class="form-control form-select" required>
+                                    <option value="">Pilih Tipe</option>
+                                    <option value="in">Barang Masuk</option>
+                                    <option value="out">Barang Keluar</option>
+                                </select>
+                                <x-input-error :messages="$errors->get('type')" />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Jumlah <span class="text-red-500">*</span></label>
+                                <input type="number" name="quantity" class="form-control" placeholder="0"
+                                    min="1" required>
+                                <x-input-error :messages="$errors->get('quantity')" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Catatan</label>
+                            <textarea name="notes" class="form-control" rows="3" placeholder="Catatan transaksi (opsional)"></textarea>
+                            <x-input-error :messages="$errors->get('notes')" />
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" @click="showAddModal = false" class="btn btn-outline">Batal</button>
+                        <button type="submit" class="btn btn-primary">Simpan</button>
+                    </div>
+                </form>
             </div>
         </div>
 
-        <x-modal name="add-stock-modal" focusable>
-            <form method="post" action="{{ route('stockTransaction.store') }}" class="modal-content">
-                @csrf
-                
-                <div class="modal-header">
-                    <h2 class="modal-title">{{ __('Tambah Data Transaksi') }}</h2>
-                </div>
-
-                <div class="modal-body">
-                    <p class="text-gray-600 mb-6">
-                        {{ __('Silakan isi form di bawah untuk menambahkan data transaksi baru.') }}
-                    </p>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="form-group">
-                            <x-input-label for="product_id" value="{{ __('Produk') }}" />
-                            <x-select-input id="product_id" name="product_id" class="form-control form-select mt-1" :options="$products->pluck('nama_product', 'id')" />
-                            <x-input-error class="form-error mt-2" :messages="$errors->get('product_id')" />
-                        </div>
-
-                        <div class="form-group">
-                            <x-input-label for="supplier_id" value="{{ __('Supplier') }}" />
-                            <x-select-input id="supplier_id" name="supplier_id" class="form-control form-select mt-1" :options="$suppliers->pluck('nama_supplier', 'id')" />
-                            <x-input-error class="form-error mt-2" :messages="$errors->get('supplier_id')" />
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="form-group">
-                            <x-input-label for="type" value="{{ __('Tipe Transaksi') }}" />
-                            <x-select-input id="type" name="type" class="form-control form-select mt-1" :options="['in' => 'Barang Masuk', 'out' => 'Barang Keluar']" />
-                            <x-input-error class="form-error mt-2" :messages="$errors->get('type')" />
-                        </div>
-
-                        <div class="form-group">
-                            <x-input-label for="quantity" value="{{ __('Jumlah') }}" />
-                            <x-text-input id="quantity" name="quantity" type="number" class="form-control mt-1"
-                                placeholder="{{ __('Jumlah barang') }}" />
-                            <x-input-error class="form-error mt-2" :messages="$errors->get('quantity')" />
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <x-input-label for="notes" value="{{ __('Catatan') }}" />
-                        <x-textarea-input id="notes" name="notes" class="form-control mt-1"
-                            placeholder="{{ __('Catatan') }}">{{ old('notes') }}</x-textarea-input>
-                        <x-input-error class="form-error mt-2" :messages="$errors->get('notes')" />
-                    </div>
-                </div>
-
-                <div class="modal-footer flex justify-end space-x-3">
-                    <x-secondary-button x-on:click="$dispatch('close')" class="btn btn-outline">
-                        {{ __('Batal') }}
-                    </x-secondary-button>
-
-                    <x-primary-button class="btn btn-primary">
-                        {{ __('Simpan Transaksi') }}
-                    </x-primary-button>
-                </div>
-            </form>
-        </x-modal>
     </section>
 </x-app-layout>
