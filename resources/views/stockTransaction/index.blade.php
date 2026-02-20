@@ -23,10 +23,39 @@
         </div>
 
         {{-- Search --}}
-        <div class="mb-5">
-            <x-search-form action="{{ route('stock-transactions.index') }}" placeholder="Cari transaksi..."
+        <div class="mb-4">
+            <x-search-form action="{{ route('stockTransaction.index') }}" placeholder="Cari produk atau supplier..."
                 :value="$search ?? ''" />
         </div>
+
+        {{-- Filters --}}
+        <form action="{{ route('stockTransaction.index') }}" method="GET" class="filter-bar">
+            @if ($search)
+                <input type="hidden" name="search" value="{{ $search }}">
+            @endif
+            <div class="form-group">
+                <label class="form-label">Tipe</label>
+                <select name="type" class="form-control form-select" style="min-width: 150px;">
+                    <option value="">Semua Tipe</option>
+                    <option value="in" {{ ($typeFilter ?? '') == 'in' ? 'selected' : '' }}>Barang Masuk</option>
+                    <option value="out" {{ ($typeFilter ?? '') == 'out' ? 'selected' : '' }}>Barang Keluar</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Dari Tanggal</label>
+                <input type="date" name="date_from" class="form-control" value="{{ $dateFrom ?? '' }}"
+                    style="min-width: 150px;">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Sampai Tanggal</label>
+                <input type="date" name="date_to" class="form-control" value="{{ $dateTo ?? '' }}"
+                    style="min-width: 150px;">
+            </div>
+            <div class="flex gap-2">
+                <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+                <a href="{{ route('stockTransaction.index') }}" class="btn btn-outline btn-sm">Reset</a>
+            </div>
+        </form>
 
         {{-- Table --}}
         <div class="table-container">
@@ -40,6 +69,7 @@
                             <th class="text-center">Tipe</th>
                             <th class="text-center">Jumlah</th>
                             <th>Catatan</th>
+                            <th>Dicatat Oleh</th>
                             <th>Tanggal</th>
                         </tr>
                     </thead>
@@ -59,12 +89,14 @@
                                 </td>
                                 <td class="text-center font-medium">{{ $transaction->quantity }}</td>
                                 <td>{{ Str::limit($transaction->notes, 30) ?? '-' }}</td>
-                                <td class="text-sm text-gray-500">{{ $transaction->created_at->format('d/m/Y H:i') }}
+                                <td class="text-sm text-gray-500">{{ $transaction->user->name ?? '-' }}</td>
+                                <td class="text-sm text-gray-500 whitespace-nowrap">
+                                    {{ $transaction->created_at->format('d/m/Y H:i') }}
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" class="text-center py-8 text-gray-400">
+                                <td colspan="8" class="text-center py-8 text-gray-400">
                                     Tidak ada data transaksi.
                                 </td>
                             </tr>
@@ -86,7 +118,7 @@
                     <h3 class="modal-title">Tambah Transaksi Stok</h3>
                     <button @click="showAddModal = false" class="modal-close">&times;</button>
                 </div>
-                <form action="{{ route('stock-transactions.store') }}" method="POST">
+                <form action="{{ route('stockTransaction.store') }}" method="POST">
                     @csrf
                     <div class="modal-body">
                         <div class="form-group">

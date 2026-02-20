@@ -5,10 +5,10 @@
         showDeleteModal: false,
         deleteAction: '',
         deleteName: '',
-        editProduct: { id: '', nama_product: '', sku: '', description: '', price: '', quantity: '', category_id: '' },
+        editProduct: { id: '', nama_product: '', sku: '', description: '', price: '', quantity: '', category_id: '', min_stock: 10 },
         editAction: '',
         openEdit(product) {
-            this.editProduct = { ...product };
+            this.editProduct = { ...product, min_stock: product.min_stock || 10 };
             this.editAction = '{{ url('product') }}/' + product.id;
             this.showEditModal = true;
         },
@@ -39,9 +39,33 @@
         </div>
 
         {{-- Search --}}
-        <div class="mb-5">
+        <div class="mb-4">
             <x-search-form action="{{ route('product.index') }}" placeholder="Cari produk..." :value="$search ?? ''" />
         </div>
+
+        {{-- Category Filter --}}
+        <form action="{{ route('product.index') }}" method="GET" class="filter-bar">
+            @if ($search)
+                <input type="hidden" name="search" value="{{ $search }}">
+            @endif
+            <div class="form-group">
+                <label class="form-label">Kategori</label>
+                <select name="category" class="form-control form-select" style="min-width: 180px;"
+                    onchange="this.form.submit()">
+                    <option value="">Semua Kategori</option>
+                    @foreach ($categories as $category)
+                        <option value="{{ $category->id }}"
+                            {{ ($categoryFilter ?? '') == $category->id ? 'selected' : '' }}>
+                            {{ $category->nama_category }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+            @if ($categoryFilter)
+                <a href="{{ route('product.index', ['search' => $search]) }}" class="btn btn-outline btn-sm">Reset
+                    Filter</a>
+            @endif
+        </form>
 
         {{-- Table --}}
         <div class="table-container">
@@ -55,7 +79,7 @@
                             <th>Kategori</th>
                             <th class="text-right">Harga</th>
                             <th class="text-center">Stok</th>
-                            <th class="text-right" style="width: 160px">Aksi</th>
+                            <th class="text-right" style="width: 180px">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -68,16 +92,28 @@
                                 <td>{{ $product->category->nama_category ?? '-' }}</td>
                                 <td class="text-right">Rp {{ number_format($product->price, 0, ',', '.') }}</td>
                                 <td class="text-center">
-                                    @if ($product->quantity <= 10)
-                                        <span class="badge badge-danger">{{ $product->quantity }}</span>
+                                    @if ($product->quantity <= 0)
+                                        <span class="badge badge-danger">Habis</span>
+                                    @elseif ($product->isLowStock())
+                                        <span class="badge badge-warning">{{ $product->quantity }}</span>
                                     @else
                                         <span class="badge badge-success">{{ $product->quantity }}</span>
                                     @endif
                                 </td>
                                 <td class="text-right">
                                     <div class="flex justify-end gap-2">
+                                        <a href="{{ route('product.show', $product->id) }}"
+                                            class="btn btn-outline btn-sm" title="Detail">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                            </svg>
+                                        </a>
                                         <button @click="openEdit({{ $product->toJson() }})"
-                                            class="btn btn-outline btn-sm">
+                                            class="btn btn-outline btn-sm" title="Edit">
                                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor"
                                                 viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -85,7 +121,8 @@
                                             </svg>
                                         </button>
                                         <button @click="openDelete({{ $product->toJson() }})"
-                                            class="btn btn-secondary btn-sm" style="color: var(--danger);">
+                                            class="btn btn-secondary btn-sm" style="color: var(--danger);"
+                                            title="Hapus">
                                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor"
                                                 viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -125,8 +162,8 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div class="form-group">
                                 <label class="form-label">Nama Produk <span class="text-red-500">*</span></label>
-                                <input type="text" name="nama_product" class="form-control" placeholder="Nama produk"
-                                    required>
+                                <input type="text" name="nama_product" class="form-control"
+                                    placeholder="Nama produk" required>
                                 <x-input-error :messages="$errors->get('nama_product')" />
                             </div>
                             <div class="form-group">
@@ -151,7 +188,7 @@
                             <textarea name="description" class="form-control" rows="3" placeholder="Deskripsi produk (opsional)"></textarea>
                             <x-input-error :messages="$errors->get('description')" />
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div class="form-group">
                                 <label class="form-label">Harga <span class="text-red-500">*</span></label>
                                 <input type="number" name="price" class="form-control" placeholder="0"
@@ -163,6 +200,12 @@
                                 <input type="number" name="quantity" class="form-control" placeholder="0"
                                     min="0" required>
                                 <x-input-error :messages="$errors->get('quantity')" />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Stok Minimum</label>
+                                <input type="number" name="min_stock" class="form-control" placeholder="10"
+                                    min="0" value="10">
+                                <x-input-error :messages="$errors->get('min_stock')" />
                             </div>
                         </div>
                     </div>
@@ -215,7 +258,7 @@
                             <textarea name="description" x-model="editProduct.description" class="form-control" rows="3"></textarea>
                             <x-input-error :messages="$errors->get('description')" />
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div class="form-group">
                                 <label class="form-label">Harga <span class="text-red-500">*</span></label>
                                 <input type="number" name="price" x-model="editProduct.price"
@@ -227,6 +270,12 @@
                                 <input type="number" name="quantity" x-model="editProduct.quantity"
                                     class="form-control" min="0" required>
                                 <x-input-error :messages="$errors->get('quantity')" />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Stok Minimum</label>
+                                <input type="number" name="min_stock" x-model="editProduct.min_stock"
+                                    class="form-control" min="0">
+                                <x-input-error :messages="$errors->get('min_stock')" />
                             </div>
                         </div>
                     </div>
@@ -250,8 +299,7 @@
                     </div>
                     <h3 class="text-lg font-semibold text-gray-900 mb-2">Hapus Produk</h3>
                     <p class="text-gray-500 text-sm">Apakah Anda yakin ingin menghapus produk <strong
-                            x-text="deleteName" class="text-gray-900"></strong>? Tindakan ini tidak dapat dibatalkan.
-                    </p>
+                            x-text="deleteName" class="text-gray-900"></strong>? Data akan dipindahkan ke arsip.</p>
                 </div>
                 <div class="modal-footer justify-center">
                     <button type="button" @click="showDeleteModal = false" class="btn btn-outline">Batal</button>

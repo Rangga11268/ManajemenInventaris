@@ -1,0 +1,124 @@
+<x-app-layout>
+    <section class="max-w-7xl mx-auto px-6 py-8">
+        {{-- Header --}}
+        <div class="page-header">
+            <div>
+                <a href="{{ route('product.index') }}"
+                    class="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 mb-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                    </svg>
+                    Kembali ke Daftar Produk
+                </a>
+                <h1 class="page-title">{{ $product->nama_product }}</h1>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {{-- Product Info --}}
+            <div class="detail-card animate-fade-in">
+                <div class="detail-card-header">
+                    <h3 class="table-title">Informasi Produk</h3>
+                    @if ($product->isLowStock())
+                        <span class="badge badge-danger">Stok Rendah</span>
+                    @else
+                        <span class="badge badge-success">Stok Aman</span>
+                    @endif
+                </div>
+                <div class="detail-card-body">
+                    <div class="detail-row">
+                        <span class="detail-label">SKU</span>
+                        <span class="detail-value"><code
+                                class="text-xs bg-gray-100 px-2 py-0.5 rounded">{{ $product->sku }}</code></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Kategori</span>
+                        <span class="detail-value">{{ $product->category->nama_category ?? '-' }}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Harga</span>
+                        <span class="detail-value font-semibold">Rp
+                            {{ number_format($product->price, 0, ',', '.') }}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Stok Saat Ini</span>
+                        <span class="detail-value">
+                            @if ($product->quantity <= 0)
+                                <span class="badge badge-danger">Habis (0)</span>
+                            @elseif($product->isLowStock())
+                                <span class="badge badge-warning">{{ $product->quantity }}</span>
+                            @else
+                                <span class="badge badge-success">{{ $product->quantity }}</span>
+                            @endif
+                        </span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Stok Minimum</span>
+                        <span class="detail-value">{{ $product->min_stock }}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Deskripsi</span>
+                        <span class="detail-value">{{ $product->description ?? '-' }}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Dibuat</span>
+                        <span
+                            class="detail-value text-sm text-gray-500">{{ $product->created_at->format('d/m/Y H:i') }}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Diperbarui</span>
+                        <span
+                            class="detail-value text-sm text-gray-500">{{ $product->updated_at->format('d/m/Y H:i') }}</span>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Stock Transaction History --}}
+            <div class="table-container animate-fade-in lg:col-span-2">
+                <div class="table-header">
+                    <h3 class="table-title">Riwayat Transaksi Stok</h3>
+                    <span class="badge badge-info">{{ $product->stockTransactions->count() }} transaksi terakhir</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Tipe</th>
+                                <th class="text-right">Jumlah</th>
+                                <th>Supplier</th>
+                                <th>Dicatat Oleh</th>
+                                <th>Catatan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($product->stockTransactions as $transaction)
+                                <tr>
+                                    <td class="text-sm text-gray-500 whitespace-nowrap">
+                                        {{ $transaction->created_at->format('d/m/Y H:i') }}</td>
+                                    <td>
+                                        @if ($transaction->type == 'in')
+                                            <span class="badge badge-success">Masuk</span>
+                                        @else
+                                            <span class="badge badge-danger">Keluar</span>
+                                        @endif
+                                    </td>
+                                    <td class="text-right font-medium">{{ $transaction->quantity }}</td>
+                                    <td>{{ $transaction->supplier->nama_supplier ?? '-' }}</td>
+                                    <td class="text-sm text-gray-500">{{ $transaction->user->name ?? '-' }}</td>
+                                    <td class="text-sm">{{ Str::limit($transaction->notes, 40) ?? '-' }}</td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="6" class="text-center py-8 text-gray-400">
+                                        Belum ada riwayat transaksi untuk produk ini.
+                                    </td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+</x-app-layout>

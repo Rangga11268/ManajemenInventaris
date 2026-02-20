@@ -78,6 +78,9 @@
                         d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                 </svg>
                 <span>Produk</span>
+                @if (($sidebarLowStockCount ?? 0) > 0)
+                    <span class="low-stock-badge ml-auto">{{ $sidebarLowStockCount }}</span>
+                @endif
             </x-sidebar-link>
             <x-sidebar-link :href="route('stockTransaction.index')" :active="request()->routeIs('stockTransaction.*')">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -140,6 +143,9 @@
                         d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                 </svg>
                 <span>Produk</span>
+                @if (($sidebarLowStockCount ?? 0) > 0)
+                    <span class="low-stock-badge ml-auto">{{ $sidebarLowStockCount }}</span>
+                @endif
             </x-sidebar-link>
 
             <div class="px-4 mt-6 mb-2">
