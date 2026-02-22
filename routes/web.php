@@ -11,6 +11,8 @@ use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\ExportController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\StockOpnameController;
+use App\Http\Controllers\LaporanController;
 
 Route::get('/', [MainController::class, 'index'])->name('home');
 
@@ -30,6 +32,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Stock transaction create (admin & staff)
     Route::post('/stockTransaction', [StockTransactionController::class, 'store'])->name('stockTransaction.store');
+
+    // Laporan (all roles)
+    Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
+
+    // Stock Opname – read (all roles), IMPORTANT: static /create before /{stockOpname}
+    Route::get('/stock-opname',                       [StockOpnameController::class, 'index'])->name('stockOpname.index');
+    Route::get('/stock-opname/create',                [StockOpnameController::class, 'create'])->name('stockOpname.create')->middleware('role:admin');
+    Route::get('/stock-opname/{stockOpname}',         [StockOpnameController::class, 'show'])->name('stockOpname.show');
 
     // Admin-only routes
     Route::middleware('role:admin')->group(function () {
@@ -52,6 +62,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/users',                          [UserController::class, 'index'])->name('user.index');
         Route::patch('/users/{user}/role',            [UserController::class, 'updateRole'])->name('user.updateRole');
         Route::delete('/users/{user}',                [UserController::class, 'destroy'])->name('user.destroy');
+
+        // Stock Opname CUD (admin only)
+        Route::post('/stock-opname',                           [StockOpnameController::class, 'store'])->name('stockOpname.store');
+        Route::post('/stock-opname/{stockOpname}/finalize',    [StockOpnameController::class, 'finalize'])->name('stockOpname.finalize');
+        Route::delete('/stock-opname/{stockOpname}',           [StockOpnameController::class, 'destroy'])->name('stockOpname.destroy');
 
         // Activity Log
         Route::get('/activity-log', [ActivityLogController::class, 'index'])->name('activityLog.index');
