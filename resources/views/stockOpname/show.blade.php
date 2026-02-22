@@ -83,21 +83,45 @@
             $defisit = $stockOpname->items->where('selisih', '<', 0)->count();
         @endphp
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
-            <div class="stat-card">
-                <p class="stat-label">Total Produk</p>
-                <p class="stat-value">{{ $totalItems }}</p>
+            <div class="dashboard-card stat-card">
+                <div class="card-icon blue">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                    </svg>
+                </div>
+                <p class="card-title">Total Produk</p>
+                <p class="card-value">{{ $totalItems }}</p>
             </div>
-            <div class="stat-card">
-                <p class="stat-label">Ada Selisih</p>
-                <p class="stat-value" style="color:#f59e0b">{{ $withDiff }}</p>
+            <div class="dashboard-card stat-card">
+                <div class="card-icon orange">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                    </svg>
+                </div>
+                <p class="card-title">Ada Selisih</p>
+                <p class="card-value" style="color:#f59e0b">{{ $withDiff }}</p>
             </div>
-            <div class="stat-card">
-                <p class="stat-label">Surplus (+)</p>
-                <p class="stat-value" style="color:#059669">{{ $surplus }}</p>
+            <div class="dashboard-card stat-card">
+                <div class="card-icon green">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                    </svg>
+                </div>
+                <p class="card-title">Surplus (+)</p>
+                <p class="card-value" style="color:#059669">{{ $surplus }}</p>
             </div>
-            <div class="stat-card">
-                <p class="stat-label">Defisit (–)</p>
-                <p class="stat-value" style="color:#dc2626">{{ $defisit }}</p>
+            <div class="dashboard-card stat-card">
+                <div class="card-icon" style="background: #fee2e2; color: #dc2626;">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" />
+                    </svg>
+                </div>
+                <p class="card-title">Defisit (–)</p>
+                <p class="card-value" style="color:#dc2626">{{ $defisit }}</p>
             </div>
         </div>
 
