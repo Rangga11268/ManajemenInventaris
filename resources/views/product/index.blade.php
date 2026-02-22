@@ -5,7 +5,7 @@
         showDeleteModal: false,
         deleteAction: '',
         deleteName: '',
-        editProduct: { id: '', nama_product: '', sku: '', description: '', price: '', quantity: '', category_id: '', min_stock: 10 },
+        editProduct: { id: '', nama_product: '', sku: '', description: '', price: '', quantity: '', category_id: '', min_stock: 10, unit: 'pcs', photo: null },
         editAction: '',
         openEdit(product) {
             this.editProduct = { ...product, min_stock: product.min_stock || 10 };
@@ -115,6 +115,7 @@
                             <th>Nama Produk</th>
                             <th>SKU</th>
                             <th>Kategori</th>
+                            <th>Satuan</th>
                             <th class="text-right">Harga</th>
                             <th class="text-center">Stok</th>
                             <th class="text-right" style="width: 180px">Aksi</th>
@@ -124,10 +125,32 @@
                         @forelse ($products as $index => $product)
                             <tr>
                                 <td>{{ $products->firstItem() + $index }}</td>
-                                <td class="font-medium text-gray-900">{{ $product->nama_product }}</td>
+                                <td>
+                                    <div class="flex items-center gap-2.5">
+                                        @if ($product->photo)
+                                            <img src="{{ asset('storage/' . $product->photo) }}"
+                                                class="w-9 h-9 rounded-lg object-cover shrink-0 border border-gray-200"
+                                                alt="{{ $product->nama_product }}">
+                                        @else
+                                            <div
+                                                class="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center shrink-0 border border-gray-100">
+                                                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor"
+                                                    viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        stroke-width="1.5"
+                                                        d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                                                </svg>
+                                            </div>
+                                        @endif
+                                        <span class="font-medium text-gray-900">{{ $product->nama_product }}</span>
+                                    </div>
+                                </td>
                                 <td><code class="text-xs bg-gray-100 px-1.5 py-0.5 rounded">{{ $product->sku }}</code>
                                 </td>
                                 <td>{{ $product->category->nama_category ?? '-' }}</td>
+                                <td><span
+                                        class="text-xs font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full">{{ $product->unit ?? 'pcs' }}</span>
+                                </td>
                                 <td class="text-right">Rp {{ number_format($product->price, 0, ',', '.') }}</td>
                                 <td class="text-center">
                                     @if ($product->quantity <= 0)
@@ -174,7 +197,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" class="text-center py-8 text-gray-400">
+                                <td colspan="8" class="text-center py-8 text-gray-400">
                                     Tidak ada data produk.
                                 </td>
                             </tr>
@@ -196,7 +219,7 @@
                     <h3 class="modal-title">Tambah Produk</h3>
                     <button @click="showAddModal = false" class="modal-close">&times;</button>
                 </div>
-                <form action="{{ route('product.store') }}" method="POST">
+                <form action="{{ route('product.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="modal-body">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -213,20 +236,46 @@
                                 <x-input-error :messages="$errors->get('sku')" />
                             </div>
                         </div>
-                        <div class="form-group">
-                            <label class="form-label">Kategori <span class="text-red-500">*</span></label>
-                            <select name="category_id" class="form-control form-select" required>
-                                <option value="">Pilih Kategori</option>
-                                @foreach ($categories as $category)
-                                    <option value="{{ $category->id }}">{{ $category->nama_category }}</option>
-                                @endforeach
-                            </select>
-                            <x-input-error :messages="$errors->get('category_id')" />
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="form-group">
+                                <label class="form-label">Kategori <span class="text-red-500">*</span></label>
+                                <select name="category_id" class="form-control form-select" required>
+                                    <option value="">Pilih Kategori</option>
+                                    @foreach ($categories as $category)
+                                        <option value="{{ $category->id }}">{{ $category->nama_category }}</option>
+                                    @endforeach
+                                </select>
+                                <x-input-error :messages="$errors->get('category_id')" />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Satuan <span class="text-red-500">*</span></label>
+                                <select name="unit" class="form-control form-select" required>
+                                    <option value="pcs">pcs</option>
+                                    <option value="unit">unit</option>
+                                    <option value="box">box</option>
+                                    <option value="lusin">lusin</option>
+                                    <option value="kg">kg</option>
+                                    <option value="gram">gram</option>
+                                    <option value="liter">liter</option>
+                                    <option value="ml">ml</option>
+                                    <option value="meter">meter</option>
+                                    <option value="rim">rim</option>
+                                    <option value="set">set</option>
+                                </select>
+                                <x-input-error :messages="$errors->get('unit')" />
+                            </div>
                         </div>
                         <div class="form-group">
                             <label class="form-label">Deskripsi</label>
                             <textarea name="description" class="form-control" rows="3" placeholder="Deskripsi produk (opsional)"></textarea>
                             <x-input-error :messages="$errors->get('description')" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Foto Produk</label>
+                            <input type="file" name="photo" class="form-control"
+                                accept="image/jpeg,image/png,image/jpg,image/webp">
+                            <p class="text-xs text-gray-400 mt-1">Format: JPG, PNG, WebP. Maks 2MB.</p>
+                            <x-input-error :messages="$errors->get('photo')" />
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div class="form-group">
@@ -264,7 +313,7 @@
                     <h3 class="modal-title">Edit Produk</h3>
                     <button @click="showEditModal = false" class="modal-close">&times;</button>
                 </div>
-                <form :action="editAction" method="POST">
+                <form :action="editAction" method="POST" enctype="multipart/form-data">
                     @csrf
                     @method('PUT')
                     <div class="modal-body">
@@ -282,21 +331,58 @@
                                 <x-input-error :messages="$errors->get('sku')" />
                             </div>
                         </div>
-                        <div class="form-group">
-                            <label class="form-label">Kategori <span class="text-red-500">*</span></label>
-                            <select name="category_id" x-model="editProduct.category_id"
-                                class="form-control form-select" required>
-                                <option value="">Pilih Kategori</option>
-                                @foreach ($categories as $category)
-                                    <option value="{{ $category->id }}">{{ $category->nama_category }}</option>
-                                @endforeach
-                            </select>
-                            <x-input-error :messages="$errors->get('category_id')" />
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="form-group">
+                                <label class="form-label">Kategori <span class="text-red-500">*</span></label>
+                                <select name="category_id" x-model="editProduct.category_id"
+                                    class="form-control form-select" required>
+                                    <option value="">Pilih Kategori</option>
+                                    @foreach ($categories as $category)
+                                        <option value="{{ $category->id }}">{{ $category->nama_category }}</option>
+                                    @endforeach
+                                </select>
+                                <x-input-error :messages="$errors->get('category_id')" />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Satuan <span class="text-red-500">*</span></label>
+                                <select name="unit" x-model="editProduct.unit" class="form-control form-select"
+                                    required>
+                                    <option value="pcs">pcs</option>
+                                    <option value="unit">unit</option>
+                                    <option value="box">box</option>
+                                    <option value="lusin">lusin</option>
+                                    <option value="kg">kg</option>
+                                    <option value="gram">gram</option>
+                                    <option value="liter">liter</option>
+                                    <option value="ml">ml</option>
+                                    <option value="meter">meter</option>
+                                    <option value="rim">rim</option>
+                                    <option value="set">set</option>
+                                </select>
+                                <x-input-error :messages="$errors->get('unit')" />
+                            </div>
                         </div>
                         <div class="form-group">
                             <label class="form-label">Deskripsi</label>
                             <textarea name="description" x-model="editProduct.description" class="form-control" rows="3"></textarea>
                             <x-input-error :messages="$errors->get('description')" />
+                        </div>
+                        <div class="form-group">
+                            <div x-show="editProduct.photo" class="mb-3">
+                                <label class="form-label">Foto Saat Ini</label>
+                                <div class="flex items-center gap-3">
+                                    <img :src="'/storage/' + editProduct.photo"
+                                        class="w-16 h-16 rounded-lg object-cover border border-gray-200">
+                                    <span class="text-xs text-gray-500">Upload foto baru untuk mengganti.</span>
+                                </div>
+                            </div>
+                            <label class="form-label"
+                                x-text="editProduct.photo ? 'Ganti Foto' : 'Foto Produk'"></label>
+                            <input type="file" name="photo" class="form-control"
+                                accept="image/jpeg,image/png,image/jpg,image/webp">
+                            <p class="text-xs text-gray-400 mt-1">Format: JPG, PNG, WebP. Maks 2MB. Kosongkan jika
+                                tidak ingin mengganti.</p>
+                            <x-input-error :messages="$errors->get('photo')" />
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div class="form-group">

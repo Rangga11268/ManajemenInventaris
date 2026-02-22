@@ -109,20 +109,20 @@
     <div class="meta">
         <span>Total Produk: <strong>{{ $products->count() }}</strong></span>
         <span>Total Nilai Stok: <strong>Rp
-                {{ number_format($products->sum(fn($p) => $p->quantity * $p->buy_price), 0, ',', '.') }}</strong></span>
+                {{ number_format($products->sum(fn($p) => $p->quantity * $p->price), 0, ',', '.') }}</strong></span>
     </div>
     <table>
         <thead>
             <tr>
                 <th width="4%">No</th>
                 <th width="10%">SKU</th>
-                <th width="22%">Nama Produk</th>
+                <th width="21%">Nama Produk</th>
                 <th width="12%">Kategori</th>
-                <th width="11%">Harga Beli</th>
-                <th width="11%">Harga Jual</th>
-                <th width="8%" style="text-align:center">Stok</th>
-                <th width="8%" style="text-align:center">Min Stok</th>
-                <th width="14%" style="text-align:center">Status</th>
+                <th width="7%">Satuan</th>
+                <th width="12%">Harga</th>
+                <th width="7%" style="text-align:center">Stok</th>
+                <th width="7%" style="text-align:center">Min</th>
+                <th width="12%" style="text-align:center">Status</th>
             </tr>
         </thead>
         <tbody>
@@ -140,8 +140,8 @@
                     <td>{{ $product->sku }}</td>
                     <td>{{ $product->nama_product }}</td>
                     <td>{{ $product->category?->nama_category ?? '-' }}</td>
-                    <td>Rp {{ number_format($product->buy_price, 0, ',', '.') }}</td>
-                    <td>Rp {{ number_format($product->sell_price, 0, ',', '.') }}</td>
+                    <td>{{ $product->unit ?? 'pcs' }}</td>
+                    <td>Rp {{ number_format($product->price, 0, ',', '.') }}</td>
                     <td style="text-align:center">{{ $product->quantity }}</td>
                     <td style="text-align:center">{{ $product->min_stock }}</td>
                     <td style="text-align:center"><span

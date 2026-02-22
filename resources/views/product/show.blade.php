@@ -26,6 +26,24 @@
                     @endif
                 </div>
                 <div class="detail-card-body">
+                    {{-- Photo --}}
+                    @if ($product->photo)
+                        <div class="mb-4 flex justify-center">
+                            <img src="{{ asset('storage/' . $product->photo) }}" alt="{{ $product->nama_product }}"
+                                class="w-full max-h-48 object-contain rounded-xl border border-gray-100 bg-slate-50 p-2">
+                        </div>
+                    @else
+                        <div class="mb-4 flex justify-center">
+                            <div
+                                class="w-full h-36 rounded-xl bg-slate-100 flex items-center justify-center border border-gray-100">
+                                <svg class="w-12 h-12 text-slate-300" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                        d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                                </svg>
+                            </div>
+                        </div>
+                    @endif
                     <div class="detail-row">
                         <span class="detail-label">SKU</span>
                         <span class="detail-value"><code
@@ -34,6 +52,11 @@
                     <div class="detail-row">
                         <span class="detail-label">Kategori</span>
                         <span class="detail-value">{{ $product->category->nama_category ?? '-' }}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Satuan</span>
+                        <span class="detail-value"><span
+                                class="text-xs font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full">{{ $product->unit ?? 'pcs' }}</span></span>
                     </div>
                     <div class="detail-row">
                         <span class="detail-label">Harga</span>

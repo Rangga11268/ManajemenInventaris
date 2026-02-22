@@ -6,6 +6,7 @@ use App\Models\Product;
 use App\Models\Category;
 use App\Models\ActivityLog;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
@@ -49,11 +50,18 @@ class ProductController extends Controller
             'description'  => 'nullable|string|max:1000',
             'price'        => 'required|numeric|min:0',
             'quantity'     => 'required|integer|min:0',
+            'unit'         => 'required|string|max:50',
             'category_id'  => 'required|exists:categories,id',
             'min_stock'    => 'nullable|integer|min:0',
+            'photo'        => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
         ]);
 
         $validated['min_stock'] = $validated['min_stock'] ?? 10;
+
+        if ($request->hasFile('photo')) {
+            $validated['photo'] = $request->file('photo')->store('products', 'public');
+        }
+
         $product = Product::create($validated);
 
         ActivityLog::log('create', $product, "Menambahkan produk: {$product->nama_product}");
@@ -72,9 +80,18 @@ class ProductController extends Controller
             'description'  => 'nullable|string|max:1000',
             'price'        => 'required|numeric|min:0',
             'quantity'     => 'required|integer|min:0',
+            'unit'         => 'required|string|max:50',
             'category_id'  => 'required|exists:categories,id',
             'min_stock'    => 'nullable|integer|min:0',
+            'photo'        => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
         ]);
+
+        if ($request->hasFile('photo')) {
+            if ($product->photo) {
+                Storage::disk('public')->delete($product->photo);
+            }
+            $validated['photo'] = $request->file('photo')->store('products', 'public');
+        }
 
         $product->update($validated);
 
@@ -91,6 +108,10 @@ class ProductController extends Controller
         $product = Product::findOrFail($id);
 
         ActivityLog::log('delete', $product, "Menghapus produk: {$product->nama_product}");
+
+        if ($product->photo) {
+            Storage::disk('public')->delete($product->photo);
+        }
 
         $product->delete();
         return to_route('product.index')->with('success', 'Data produk berhasil dihapus.');

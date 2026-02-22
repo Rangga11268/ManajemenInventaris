@@ -97,24 +97,20 @@
 <aside class="sidebar fixed top-0 left-0 z-40 h-screen hidden sm:block">
     <div class="h-full flex flex-col">
         {{-- Logo --}}
-        <div class="flex items-center gap-3 px-6 h-[70px] border-b border-white/5 flex-shrink-0">
-            <div
-                class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
-                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+        <div class="flex items-center gap-3 px-5 h-[64px] border-b border-white/5 flex-shrink-0">
+            <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                 </svg>
             </div>
-            <div class="flex flex-col">
-                <span class="text-white font-bold text-base tracking-tight leading-none">Inventaris</span>
-                <span class="text-xs text-indigo-300 font-medium tracking-wide">Pro v1.0</span>
-            </div>
+            <span class="text-white font-bold text-sm tracking-tight">Inventaris</span>
         </div>
 
         {{-- Navigation --}}
         <nav class="flex-1 py-4 overflow-y-auto">
-            <div class="px-4 mb-2">
-                <span class="text-xs font-semibold uppercase tracking-wider text-gray-500">Menu</span>
+            <div class="px-4 mb-1">
+                <span class="text-[10px] font-semibold uppercase tracking-widest" style="color:#475569">Menu</span>
             </div>
             <x-sidebar-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -124,8 +120,9 @@
                 <span>Dashboard</span>
             </x-sidebar-link>
 
-            <div class="px-4 mt-6 mb-2">
-                <span class="text-xs font-semibold uppercase tracking-wider text-gray-500">Data Master</span>
+            <div class="px-4 mt-5 mb-1">
+                <span class="text-[10px] font-semibold uppercase tracking-widest" style="color:#475569">Data
+                    Master</span>
             </div>
             <x-sidebar-link :href="route('category.index')" :active="request()->routeIs('category.*')">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -152,8 +149,9 @@
                 @endif
             </x-sidebar-link>
 
-            <div class="px-4 mt-6 mb-2">
-                <span class="text-xs font-semibold uppercase tracking-wider text-gray-500">Operasional</span>
+            <div class="px-4 mt-5 mb-1">
+                <span class="text-[10px] font-semibold uppercase tracking-widest"
+                    style="color:#475569">Operasional</span>
             </div>
             <x-sidebar-link :href="route('stockTransaction.index')" :active="request()->routeIs('stockTransaction.*')">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -163,8 +161,8 @@
                 <span>Transaksi Stok</span>
             </x-sidebar-link>
 
-            <div class="px-4 mt-6 mb-2">
-                <span class="text-xs font-semibold uppercase tracking-wider text-gray-500">Sistem</span>
+            <div class="px-4 mt-5 mb-1">
+                <span class="text-[10px] font-semibold uppercase tracking-widest" style="color:#475569">Sistem</span>
             </div>
             <x-sidebar-link :href="route('activityLog.index')" :active="request()->routeIs('activityLog.*')">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
