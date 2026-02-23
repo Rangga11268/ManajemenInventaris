@@ -28,6 +28,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/supplier',         [SupplierController::class, 'index'])->name('supplier.index');
     Route::get('/product',          [ProductController::class, 'index'])->name('product.index');
     Route::get('/product/{product}', [ProductController::class, 'show'])->name('product.show');
+    Route::get('/product/{product}/print-barcode', [ProductController::class, 'printBarcode'])->name('product.print-barcode');
     Route::get('/stockTransaction', [StockTransactionController::class, 'index'])->name('stockTransaction.index');
 
     // Stock transaction create (admin & staff)

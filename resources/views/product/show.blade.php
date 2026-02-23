@@ -44,10 +44,35 @@
                             </div>
                         </div>
                     @endif
+
+                    <div class="flex justify-center gap-2 mb-6">
+                        <a href="{{ route('product.print-barcode', $product->id) }}" target="_blank"
+                            class="btn btn-secondary text-sm py-1.5 px-3">
+                            <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                            </svg>
+                            Cetak Barcode
+                        </a>
+                    </div>
+
                     <div class="detail-row">
                         <span class="detail-label">SKU</span>
                         <span class="detail-value"><code
                                 class="text-xs bg-gray-100 px-2 py-0.5 rounded">{{ $product->sku }}</code></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Barcode</span>
+                        <span class="detail-value flex flex-col items-end gap-2">
+                            {!! DNS1D::getBarcodeHTML($product->sku, 'C128', 1.5, 40) !!}
+                            <span class="text-xs text-gray-500">{{ $product->sku }}</span>
+                        </span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">QR Code</span>
+                        <span class="detail-value">
+                            {!! DNS2D::getBarcodeHTML($product->sku, 'QRCODE', 3, 3) !!}
+                        </span>
                     </div>
                     <div class="detail-row">
                         <span class="detail-label">Kategori</span>

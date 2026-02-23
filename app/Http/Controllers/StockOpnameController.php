@@ -10,6 +10,10 @@ use App\Models\StockTransaction;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
+use App\Models\User;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\LowStockNotification;
+
 class StockOpnameController extends Controller
 {
     public function index(Request $request)
@@ -106,6 +110,14 @@ class StockOpnameController extends Controller
 
                 // Update product stock
                 $item->product->increment('quantity', $item->selisih);
+
+                // Check for low stock if it was a deficit
+                if ($type === 'out' && $item->product->quantity <= $item->product->min_stock) {
+                    $admins = User::role('admin')->get();
+                    foreach ($admins as $admin) {
+                        Mail::to($admin->email)->queue(new LowStockNotification($item->product));
+                    }
+                }
             }
 
             $stockOpname->update([

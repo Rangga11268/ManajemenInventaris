@@ -8,6 +8,10 @@ use App\Models\ActivityLog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
+use App\Models\User;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\LowStockNotification;
+
 class ProductController extends Controller
 {
     public function index(Request $request)
@@ -40,6 +44,12 @@ class ProductController extends Controller
         }])->findOrFail($id);
 
         return view('product.show', compact('product'));
+    }
+
+    public function printBarcode(string $id)
+    {
+        $product = Product::findOrFail($id);
+        return view('product.print-barcode', compact('product'));
     }
 
     public function store(Request $request)
@@ -99,6 +109,14 @@ class ProductController extends Controller
             'before' => $old,
             'after'  => $product->fresh()->toArray(),
         ]);
+
+        // Check if quantity was manually updated to be below min_stock
+        if ($product->quantity <= $product->min_stock && $old['quantity'] > $old['min_stock']) {
+            $admins = User::role('admin')->get();
+            foreach ($admins as $admin) {
+                Mail::to($admin->email)->queue(new LowStockNotification($product));
+            }
+        }
 
         return to_route('product.index')->with('success', 'Data produk berhasil diperbarui.');
     }

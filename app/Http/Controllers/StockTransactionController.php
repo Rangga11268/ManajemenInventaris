@@ -12,6 +12,9 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
+use Illuminate\Support\Facades\Mail;
+use App\Mail\LowStockNotification;
+
 class StockTransactionController extends Controller
 {
     public function index(Request $request)
@@ -95,6 +98,14 @@ class StockTransactionController extends Controller
 
             $typeLabel = $validated['type'] === 'in' ? 'masuk' : 'keluar';
             ActivityLog::log('create', $transaction, "Transaksi stok {$typeLabel}: {$product->nama_product} ({$quantity} unit)");
+
+            // Check for low stock after an 'out' transaction
+            if ($validated['type'] === 'out' && $product->quantity <= $product->min_stock) {
+                $admins = User::role('admin')->get();
+                foreach ($admins as $admin) {
+                    Mail::to($admin->email)->queue(new LowStockNotification($product));
+                }
+            }
         });
 
         return to_route('stockTransaction.index')->with('success', 'Transaksi stok berhasil disimpan.');
