@@ -114,7 +114,7 @@ class ProductController extends Controller
         if ($product->quantity <= $product->min_stock && $old['quantity'] > $old['min_stock']) {
             $admins = User::role('admin')->get();
             foreach ($admins as $admin) {
-                Mail::to($admin->email)->queue(new LowStockNotification($product));
+                Mail::to($admin->email)->send(new LowStockNotification($product));
             }
         }
 

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Supplier;
 use App\Models\ActivityLog;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class SupplierController extends Controller
 {
@@ -23,6 +24,26 @@ class SupplierController extends Controller
         $suppliers = $suppliers->paginate(10)->appends(['search' => $search]);
 
         return view('supplier.index', compact('suppliers', 'search'));
+    }
+
+    public function show(string $id)
+    {
+        $supplier = Supplier::findOrFail($id);
+
+        $transactions = $supplier->stockTransactions()
+            ->with('product.category', 'user')
+            ->latest()
+            ->paginate(20);
+
+        $totalIn     = $supplier->stockTransactions()->where('type', 'in')->sum('quantity');
+        $totalOut    = $supplier->stockTransactions()->where('type', 'out')->sum('quantity');
+        $totalTx     = $supplier->stockTransactions()->count();
+        $totalValue  = $supplier->stockTransactions()
+            ->where('type', 'in')
+            ->join('products', 'products.id', '=', 'stock_transactions.product_id')
+            ->sum(DB::raw('stock_transactions.quantity * products.price'));
+
+        return view('supplier.show', compact('supplier', 'transactions', 'totalIn', 'totalOut', 'totalTx', 'totalValue'));
     }
 
     public function store(Request $request)

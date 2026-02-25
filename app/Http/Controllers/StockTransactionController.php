@@ -103,7 +103,7 @@ class StockTransactionController extends Controller
             if ($validated['type'] === 'out' && $product->quantity <= $product->min_stock) {
                 $admins = User::role('admin')->get();
                 foreach ($admins as $admin) {
-                    Mail::to($admin->email)->queue(new LowStockNotification($product));
+                    Mail::to($admin->email)->send(new LowStockNotification($product));
                 }
             }
         });

@@ -26,6 +26,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/category',         [CategoryController::class, 'index'])->name('category.index');
     Route::get('/supplier',         [SupplierController::class, 'index'])->name('supplier.index');
+    Route::get('/supplier/{supplier}', [SupplierController::class, 'show'])->name('supplier.show');
     Route::get('/product',          [ProductController::class, 'index'])->name('product.index');
     Route::get('/product/{product}', [ProductController::class, 'show'])->name('product.show');
     Route::get('/product/{product}/print-barcode', [ProductController::class, 'printBarcode'])->name('product.print-barcode');
@@ -77,6 +78,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/export/products/pdf',       [ExportController::class, 'productsPdf'])->name('export.products.pdf');
         Route::get('/export/transactions/excel', [ExportController::class, 'transactionsExcel'])->name('export.transactions.excel');
         Route::get('/export/transactions/pdf',   [ExportController::class, 'transactionsPdf'])->name('export.transactions.pdf');
+        Route::get('/export/laporan/pdf',        [ExportController::class, 'laporanPdf'])->name('export.laporan.pdf');
     });
 });
 

@@ -108,14 +108,21 @@ class StockOpnameController extends Controller
                     'notes'       => "Penyesuaian dari stock opname #{$stockOpname->id} (tanggal {$stockOpname->tanggal->format('d/m/Y')})",
                 ]);
 
-                // Update product stock
-                $item->product->increment('quantity', $item->selisih);
+                // Update product stock explicitly
+                if ($item->selisih > 0) {
+                    $item->product->increment('quantity', $item->selisih);
+                } else {
+                    $item->product->decrement('quantity', abs($item->selisih));
+                }
+
+                // Refresh to get updated quantity
+                $item->product->refresh();
 
                 // Check for low stock if it was a deficit
                 if ($type === 'out' && $item->product->quantity <= $item->product->min_stock) {
                     $admins = User::role('admin')->get();
                     foreach ($admins as $admin) {
-                        Mail::to($admin->email)->queue(new LowStockNotification($item->product));
+                        Mail::to($admin->email)->send(new LowStockNotification($item->product));
                     }
                 }
             }

@@ -5,7 +5,15 @@
             <div>
                 <h1 class="page-title">Laporan</h1>
                 <p class="text-sm text-gray-500 mt-1">Ringkasan transaksi stok & kondisi inventaris</p>
-            </div>
+            </div> @role('admin')
+                <a href="{{ route('export.laporan.pdf', request()->query()) }}" target="_blank" class="btn btn-outline">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    Export PDF
+                </a>
+            @endrole
         </div>
 
         {{-- Filter Bar --}}
@@ -109,6 +117,18 @@
             </div>
         </div>
 
+        {{-- Charts --}}
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            <div class="chart-container animate-fade-in">
+                <h3 class="table-title mb-4">Pergerakan Stok per Kategori</h3>
+                <canvas id="categoryMovementChart" style="max-height: 280px;"></canvas>
+            </div>
+            <div class="chart-container animate-fade-in">
+                <h3 class="table-title mb-4">Top 10 Produk (Total Pergerakan)</h3>
+                <canvas id="topProductsChart" style="max-height: 280px;"></canvas>
+            </div>
+        </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
 
             {{-- Top 10 Products --}}
@@ -122,7 +142,7 @@
                             <tr>
                                 <th>#</th>
                                 <th>Produk</th>
-                                <th class="text-center">Total Keluar</th>
+                                <th class="text-center">Total Pergerakan</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -235,4 +255,111 @@
         </div>
 
     </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const categoryLabels = @json($categoryBreakdown->map(fn($c) => $c->category->nama_category ?? 'Unknown'));
+            const categoryIn = @json($categoryBreakdown->pluck('total_in'));
+            const categoryOut = @json($categoryBreakdown->pluck('total_out'));
+
+            const catCtx = document.getElementById('categoryMovementChart').getContext('2d');
+            new Chart(catCtx, {
+                type: 'bar',
+                data: {
+                    labels: categoryLabels,
+                    datasets: [{
+                            label: 'Masuk',
+                            data: categoryIn,
+                            backgroundColor: 'rgba(5, 150, 105, 0.7)',
+                            borderColor: '#059669',
+                            borderWidth: 1,
+                            borderRadius: 4,
+                        },
+                        {
+                            label: 'Keluar',
+                            data: categoryOut,
+                            backgroundColor: 'rgba(220, 38, 38, 0.7)',
+                            borderColor: '#dc2626',
+                            borderWidth: 1,
+                            borderRadius: 4,
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 16
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: '#f1f5f9'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+
+            const topLabels = @json($topProducts->map(fn($p) => $p->product->nama_product ?? 'N/A'));
+            const topValues = @json($topProducts->pluck('total_movement'));
+
+            const topCtx = document.getElementById('topProductsChart').getContext('2d');
+            new Chart(topCtx, {
+                type: 'bar',
+                data: {
+                    labels: topLabels,
+                    datasets: [{
+                        label: 'Total Pergerakan',
+                        data: topValues,
+                        backgroundColor: 'rgba(79, 70, 229, 0.7)',
+                        borderColor: '#4f46e5',
+                        borderWidth: 1,
+                        borderRadius: 4,
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: {
+                                color: '#f1f5f9'
+                            }
+                        },
+                        y: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                font: {
+                                    size: 11
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
 </x-app-layout>
