@@ -86,23 +86,42 @@
             @if ($search)
                 <input type="hidden" name="search" value="{{ $search }}">
             @endif
-            <div class="form-group">
-                <label class="form-label">Kategori</label>
-                <select name="category" class="form-control form-select" style="min-width: 180px;"
-                    onchange="this.form.submit()">
-                    <option value="">Semua Kategori</option>
-                    @foreach ($categories as $category)
-                        <option value="{{ $category->id }}"
-                            {{ ($categoryFilter ?? '') == $category->id ? 'selected' : '' }}>
-                            {{ $category->nama_category }}
-                        </option>
-                    @endforeach
-                </select>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="form-group">
+                    <label class="form-label">Kategori</label>
+                    <select name="category" class="form-control form-select" style="min-width: 180px;"
+                        onchange="this.form.submit()">
+                        <option value="">Semua Kategori</option>
+                        @foreach ($categories as $category)
+                            <option value="{{ $category->id }}"
+                                {{ ($categoryFilter ?? '') == $category->id ? 'selected' : '' }}>
+                                {{ $category->nama_category }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Stok Minimum</label>
+                    <input type="number" name="min_stock" class="form-control" placeholder="Min"
+                        value="{{ request('min_stock') }}">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Stok Maksimum</label>
+                    <input type="number" name="max_stock" class="form-control" placeholder="Max"
+                        value="{{ request('max_stock') }}">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Tanggal Input</label>
+                    <input type="date" name="created_at" class="form-control" value="{{ request('created_at') }}">
+                </div>
             </div>
-            @if ($categoryFilter)
-                <a href="{{ route('product.index', ['search' => $search]) }}" class="btn btn-outline btn-sm">Reset
-                    Filter</a>
-            @endif
+            <div class="mt-2">
+                <button type="submit" class="btn btn-primary btn-sm">Terapkan Filter</button>
+                @if ($categoryFilter || request('min_stock') || request('max_stock') || request('created_at'))
+                    <a href="{{ route('product.index', ['search' => $search]) }}"
+                        class="btn btn-outline btn-sm ml-2">Reset Filter</a>
+                @endif
+            </div>
         </form>
 
         {{-- Table --}}
@@ -134,8 +153,8 @@
                                         @else
                                             <div
                                                 class="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center shrink-0 border border-gray-100">
-                                                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor"
-                                                    viewBox="0 0 24 24">
+                                                <svg class="w-4 h-4 text-slate-400" fill="none"
+                                                    stroke="currentColor" viewBox="0 0 24 24">
                                                     <path stroke-linecap="round" stroke-linejoin="round"
                                                         stroke-width="1.5"
                                                         d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />

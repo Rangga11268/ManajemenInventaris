@@ -18,6 +18,10 @@ class ProductController extends Controller
     {
         $search = $request->get('search');
         $categoryFilter = $request->get('category');
+        $minStock = $request->get('min_stock');
+        $maxStock = $request->get('max_stock');
+        $createdAt = $request->get('created_at');
+
         $products = Product::with('category')->orderBy('id', 'asc');
 
         if ($search) {
@@ -31,7 +35,23 @@ class ProductController extends Controller
             $products->where('category_id', $categoryFilter);
         }
 
-        $products = $products->paginate(10)->appends(['search' => $search, 'category' => $categoryFilter]);
+        if ($minStock !== null && $minStock !== '') {
+            $products->where('quantity', '>=', (int)$minStock);
+        }
+        if ($maxStock !== null && $maxStock !== '') {
+            $products->where('quantity', '<=', (int)$maxStock);
+        }
+        if ($createdAt) {
+            $products->whereDate('created_at', $createdAt);
+        }
+
+        $products = $products->paginate(10)->appends([
+            'search' => $search,
+            'category' => $categoryFilter,
+            'min_stock' => $minStock,
+            'max_stock' => $maxStock,
+            'created_at' => $createdAt,
+        ]);
         $categories = Category::all();
 
         return view('product.index', compact('products', 'categories', 'search', 'categoryFilter'));
