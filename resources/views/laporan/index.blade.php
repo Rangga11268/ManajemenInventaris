@@ -202,7 +202,7 @@
             <div class="table-header px-5 py-4">
                 <h3 class="table-title">Riwayat Transaksi Stok</h3>
             </div>
-            <div class="table-responsive">
+            <div class="table-responsive overflow-x-auto">
                 <table class="table">
                     <thead>
                         <tr>

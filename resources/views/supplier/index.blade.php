@@ -47,7 +47,7 @@
 
         {{-- Table --}}
         <div class="table-container">
-            <div class="table-responsive">
+            <div class="table-responsive overflow-x-auto">
                 <table class="table">
                     <thead>
                         <tr>

@@ -88,7 +88,7 @@
                     <h3 class="table-title">Transaksi Terbaru</h3>
                     <a href="{{ route('stockTransaction.index') }}" class="btn btn-outline btn-sm">Lihat Semua</a>
                 </div>
-                <div class="table-responsive">
+                <div class="table-responsive overflow-x-auto">
                     <table class="table">
                         <thead>
                             <tr>
