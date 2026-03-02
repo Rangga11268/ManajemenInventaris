@@ -45,6 +45,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Admin-only routes
     Route::middleware('role:admin')->group(function () {
+        Route::post('/import/products', [ExportController::class, 'importProducts'])->name('import.products');
+        // Stock Opname soft delete & restore
+        Route::get('/stock-opname/trashed', [StockOpnameController::class, 'trashed'])->name('stockOpname.trashed');
+        Route::post('/stock-opname/{id}/restore', [StockOpnameController::class, 'restore'])->name('stockOpname.restore');
         // Category CUD
         Route::post('/category',             [CategoryController::class, 'store'])->name('category.store');
         Route::put('/category/{category}',   [CategoryController::class, 'update'])->name('category.update');

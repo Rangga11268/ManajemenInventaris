@@ -66,6 +66,21 @@
                     </div>
                 </div>
                 @role('admin')
+                    <form action="{{ route('import.products') }}" method="POST" enctype="multipart/form-data"
+                        class="inline-block ml-2">
+                        @csrf
+                        <label class="btn btn-outline btn-sm cursor-pointer">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 4v16h16V4H4zm4 4h8v8H8V8z" />
+                            </svg>
+                            Import Excel/CSV
+                            <input type="file" name="file" accept=".xlsx,.csv" class="hidden"
+                                onchange="this.form.submit()">
+                        </label>
+                    </form>
+                @endrole
+                @role('admin')
                     <button @click="showAddModal = true" class="btn btn-primary">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
@@ -112,7 +127,8 @@
                 </div>
                 <div class="form-group">
                     <label class="form-label">Tanggal Input</label>
-                    <input type="date" name="created_at" class="form-control" value="{{ request('created_at') }}">
+                    <input type="date" name="created_at" class="form-control"
+                        value="{{ request('created_at') }}">
                 </div>
             </div>
             <div class="mt-2">

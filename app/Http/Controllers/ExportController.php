@@ -14,6 +14,14 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class ExportController extends Controller
 {
+    public function importProducts(Request $request)
+    {
+        $request->validate([
+            'file' => 'required|file|mimes:xlsx,csv',
+        ]);
+        \Maatwebsite\Excel\Facades\Excel::import(new \App\Exports\ProductImport, $request->file('file'));
+        return back()->with('success', 'Import produk berhasil.');
+    }
     // ── Products ─────────────────────────────────────────────────────────────
 
     public function productsExcel()

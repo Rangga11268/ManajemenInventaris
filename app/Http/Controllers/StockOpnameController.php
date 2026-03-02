@@ -12,10 +12,26 @@ use Illuminate\Support\Facades\DB;
 
 use App\Models\User;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Auth;
 use App\Mail\LowStockNotification;
 
 class StockOpnameController extends Controller
 {
+    public function trashed(Request $request)
+    {
+        $opnames = StockOpname::onlyTrashed()->with('user')
+            ->orderByDesc('deleted_at')
+            ->paginate(15);
+        return view('stockOpname.trashed', compact('opnames'));
+    }
+
+    public function restore($id)
+    {
+        $opname = StockOpname::onlyTrashed()->findOrFail($id);
+        $opname->restore();
+        ActivityLog::log('restore', $opname, "Stock opname #{$opname->id} direstore");
+        return to_route('stockOpname.index')->with('success', 'Stock opname berhasil direstore.');
+    }
     public function index(Request $request)
     {
         $opnames = StockOpname::with('user')
@@ -47,7 +63,7 @@ class StockOpnameController extends Controller
 
         DB::transaction(function () use ($request) {
             $opname = StockOpname::create([
-                'user_id' => auth()->id(),
+                'user_id' => Auth::id(),
                 'tanggal' => $request->tanggal,
                 'catatan' => $request->catatan,
                 'status'  => 'draft',
@@ -101,7 +117,7 @@ class StockOpnameController extends Controller
                 // Create adjustment stock transaction
                 StockTransaction::create([
                     'product_id'  => $item->product_id,
-                    'user_id'     => auth()->id(),
+                    'user_id'     => Auth::id(),
                     'supplier_id' => null,
                     'type'        => $type,
                     'quantity'    => $qty,
